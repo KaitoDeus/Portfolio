@@ -6,12 +6,7 @@ import { portfolioService } from '@/core/services/PortfolioService';
 import ViewCounter from '@/components/common/ViewCounter';
 import { usePortfolio3D } from '@/shared/context/Portfolio3DContext';
 
-const HERO_ROLES = [
-  'Software Developer',
-  'Game Developer',
-  'Full-Stack Developer',
-  'Mobile Developer',
-] as const;
+const HERO_ROLE = 'Software Developer';
 
 interface StatMetric {
   value: number;
@@ -20,16 +15,14 @@ interface StatMetric {
 }
 
 /**
- * Typewriter role badge cycling smoothly through core engineering disciplines.
+ * Typewriter role badge continuously typing and erasing "Software Developer".
  */
 function TypingRoleText() {
-  const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState<string>('');
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     const handleIntroDone = () => {
-      setRoleIndex(0);
       setIsDeleting(false);
       setDisplayText('');
     };
@@ -38,33 +31,31 @@ function TypingRoleText() {
   }, []);
 
   useEffect(() => {
-    const currentRole = HERO_ROLES[roleIndex];
     let delayMs = isDeleting ? 34 : 68;
 
-    if (!isDeleting && displayText === currentRole) {
-      delayMs = 1500;
+    if (!isDeleting && displayText === HERO_ROLE) {
+      delayMs = 1700;
     } else if (isDeleting && displayText === '') {
       delayMs = 240;
     }
 
     const timer = setTimeout(() => {
-      if (!isDeleting && displayText === currentRole) {
+      if (!isDeleting && displayText === HERO_ROLE) {
         setIsDeleting(true);
         return;
       }
 
       if (isDeleting && displayText === '') {
         setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
         return;
       }
 
       const nextLength = displayText.length + (isDeleting ? -1 : 1);
-      setDisplayText(currentRole.slice(0, nextLength));
+      setDisplayText(HERO_ROLE.slice(0, nextLength));
     }, delayMs);
 
     return () => clearTimeout(timer);
-  }, [displayText, isDeleting, roleIndex]);
+  }, [displayText, isDeleting]);
 
   return (
     <span className="inline-flex items-center text-foreground font-bold">
