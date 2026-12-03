@@ -1,28 +1,162 @@
 'use client';
 
-import Link from 'next/link';
-import {
-  ArrowRight,
-  FolderKanban,
-  User,
-  Mail,
-  MoveRight,
-} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { MoveRight } from 'lucide-react';
 import { portfolioService } from '@/core/services/PortfolioService';
-import { Button } from '@/components/ui/button';
 import ViewCounter from '@/components/common/ViewCounter';
 import { usePortfolio3D } from '@/shared/context/Portfolio3DContext';
 
+const HERO_ROLES = [
+  'Software Developer',
+  'Game Developer',
+  'Full-Stack Developer',
+  'Mobile Developer',
+] as const;
+
+interface StatMetric {
+  value: number;
+  label: string;
+  durationMs: number;
+}
+
+/**
+ * Typewriter role badge cycling smoothly through core engineering disciplines.
+ */
+function TypingRoleText() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayText, setDisplayText] = useState<string>('');
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const handleIntroDone = () => {
+      setRoleIndex(0);
+      setIsDeleting(false);
+      setDisplayText('');
+    };
+    window.addEventListener('kaito:intro-done', handleIntroDone);
+    return () => window.removeEventListener('kaito:intro-done', handleIntroDone);
+  }, []);
+
+  useEffect(() => {
+    const currentRole = HERO_ROLES[roleIndex];
+    let delayMs = isDeleting ? 34 : 68;
+
+    if (!isDeleting && displayText === currentRole) {
+      delayMs = 1500;
+    } else if (isDeleting && displayText === '') {
+      delayMs = 240;
+    }
+
+    const timer = setTimeout(() => {
+      if (!isDeleting && displayText === currentRole) {
+        setIsDeleting(true);
+        return;
+      }
+
+      if (isDeleting && displayText === '') {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
+        return;
+      }
+
+      const nextLength = displayText.length + (isDeleting ? -1 : 1);
+      setDisplayText(currentRole.slice(0, nextLength));
+    }, delayMs);
+
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, roleIndex]);
+
+  return (
+    <span className="inline-flex items-center text-foreground font-bold">
+      <span>{displayText}</span>
+      <span
+        aria-hidden="true"
+        className="ml-1 inline-block w-[2.5px] h-[1.05em] rounded-full bg-sky-500 dark:bg-sky-400 animate-pulse"
+      />
+    </span>
+  );
+}
+
+/**
+ * Animated numeric metric that continuously rolls from 0 up to its target with a "+" suffix.
+ */
+function RollingStatText({ value, label, durationMs }: StatMetric) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+    let pauseTimer: ReturnType<typeof setTimeout> | null = null;
+    let isDisposed = false;
+
+    const runRollCycle = () => {
+      if (isDisposed || document.hidden) return;
+      const startTime = performance.now();
+
+      const step = (now: number) => {
+        if (isDisposed) return;
+        const progress = Math.min((now - startTime) / durationMs, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCount(Math.round(eased * value));
+
+        if (progress < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          setCount(value);
+          pauseTimer = setTimeout(runRollCycle, 1400);
+        }
+      };
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    const handleIntroDone = () => {
+      cancelAnimationFrame(rafId);
+      if (pauseTimer) clearTimeout(pauseTimer);
+      runRollCycle();
+    };
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        handleIntroDone();
+      }
+    };
+
+    runRollCycle();
+    window.addEventListener('kaito:intro-done', handleIntroDone);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      isDisposed = true;
+      cancelAnimationFrame(rafId);
+      if (pauseTimer) clearTimeout(pauseTimer);
+      window.removeEventListener('kaito:intro-done', handleIntroDone);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [durationMs, value]);
+
+  return (
+    <div className="flex flex-col items-center px-2 sm:px-5">
+      <div className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight tabular-nums leading-none text-foreground flex items-baseline gap-0.5">
+        <span>{count}</span>
+        <span className="text-sky-500 dark:text-sky-400 font-bold">+</span>
+      </div>
+      <span className="mt-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground whitespace-nowrap">
+        {label}
+      </span>
+    </div>
+  );
+}
+
 export default function HomePage() {
   const data = portfolioService.getRawData();
-  const { name } = data;
+  const { name, projects, skills, certificates } = data;
   const { navigateTo } = usePortfolio3D();
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    navigateTo(href);
-  };
+  const stats: StatMetric[] = [
+    { value: projects.length, label: 'Projects Built', durationMs: 1150 },
+    { value: skills.length, label: 'Tech Stack', durationMs: 1350 },
+    { value: certificates.length, label: 'Certificates', durationMs: 1000 },
+  ];
 
   return (
     <div className="flex flex-col items-center justify-center w-full h-full min-h-[calc(100vh-12rem)] px-4 sm:px-6 relative text-center">
@@ -37,62 +171,22 @@ export default function HomePage() {
             <span className="text-foreground">{name}</span>
           </h1>
 
-          {/* Tagline / Role */}
-          <p className="text-xl sm:text-2xl md:text-3xl text-muted-foreground font-medium tracking-tight">
-            I&apos;m a <span className="text-foreground font-bold">Software Developer</span>
+          {/* Tagline / Role with Typing Animation */}
+          <p className="text-xl sm:text-2xl md:text-3xl text-muted-foreground font-medium tracking-tight min-h-[2rem] sm:min-h-[2.4rem]">
+            I&apos;m a <TypingRoleText />
           </p>
         </div>
 
-        {/* Action CTAs */}
-        <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 justify-center w-full max-w-xs sm:max-w-none pt-2 sm:pt-4">
-          <Button
-            asChild
-            size="lg"
-            className="bg-foreground text-background hover:bg-foreground/80 font-bold text-base py-6 px-8 rounded-full shadow-xl hover:scale-105 transition-all"
-          >
-            <Link
-              href="/projects"
-              data-cursor-text="Explore →"
-              onClick={(e) => handleLinkClick(e, '/projects')}
-              className="flex items-center gap-2"
-            >
-              <FolderKanban className="w-5 h-5" />
-              <span>Explore Projects</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </Button>
-
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="font-bold text-base py-6 px-8 rounded-full border-border/70 hover:bg-foreground/5 hover:border-foreground/40 transition-all"
-          >
-            <Link
-              href="/about"
-              onClick={(e) => handleLinkClick(e, '/about')}
-              className="flex items-center gap-2"
-            >
-              <User className="w-5 h-5" />
-              <span>About Me</span>
-            </Link>
-          </Button>
-
-          <Button
-            asChild
-            variant="secondary"
-            size="lg"
-            className="font-bold text-base py-6 px-8 rounded-full bg-secondary/80 hover:bg-secondary transition-all"
-          >
-            <Link
-              href="/contact"
-              onClick={(e) => handleLinkClick(e, '/contact')}
-              className="flex items-center gap-2"
-            >
-              <Mail className="w-5 h-5" />
-              <span>Get in Touch</span>
-            </Link>
-          </Button>
+        {/* 3 Continuously Rolling Metric Texts */}
+        <div className="flex items-center justify-center gap-3 sm:gap-6 pt-2 sm:pt-3 divide-x divide-border/50">
+          {stats.map((stat) => (
+            <RollingStatText
+              key={stat.label}
+              value={stat.value}
+              label={stat.label}
+              durationMs={stat.durationMs}
+            />
+          ))}
         </div>
 
         {/* Unique Visitor View Counter */}

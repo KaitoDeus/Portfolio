@@ -30,6 +30,7 @@ export default function IntroPreloader({ onComplete }: IntroPreloaderProps) {
     setPhaseLabel('ready');
     exitTimerRef.current = setTimeout(() => {
       setIsVisible(false);
+      window.dispatchEvent(new Event('kaito:intro-done'));
       onComplete?.();
     }, prefersReducedMotion ? 120 : 260);
   }, [onComplete, prefersReducedMotion]);
