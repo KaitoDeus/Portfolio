@@ -287,6 +287,40 @@
   ],
   "projects": [
     {
+      "id": "joychick-95",
+      "title": "JoyChick 95",
+      "image": "/assets/img/proj/project_joychick95.webp",
+      "role": "2D Pixel Art Store Simulation Game",
+      "link": "",
+      "githubLink": "https://github.com/KaitoDeus/JoyChick95",
+      "status": "in-progress",
+      "technologies": [
+        "Unity 2D",
+        "C#",
+        "URP",
+        "WebGL",
+        "Pixel Art"
+      ],
+      "startDate": "2026-11-27"
+    },
+    {
+      "id": "net-tutos",
+      "title": "NET-Tutos",
+      "image": "/assets/img/proj/project_net_tutos.webp",
+      "role": "Distributed .NET Microservices LMS & AI Tutor Web Platform",
+      "link": "",
+      "githubLink": "https://github.com/KaitoDeus/NET-Tutos",
+      "status": "completed",
+      "technologies": [
+        ".NET 10",
+        "C# 14",
+        "ASP.NET Core",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "startDate": "2026-09-29"
+    },
+    {
       "id": "vinfast-ev-platform",
       "title": "VinFast EV Platform",
       "image": "/assets/img/proj/project_vinfast.webp",

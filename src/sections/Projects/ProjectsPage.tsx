@@ -19,7 +19,7 @@ import { IProject } from '@/core/models/PortfolioModels';
 
 const FILTER_TAGS = [
   { id: 'all', label: 'All Projects' },
-  { id: 'unity', label: 'Unity & 3D' },
+  { id: 'unity', label: 'Unity Games' },
   { id: 'web', label: 'Web Apps' },
   { id: 'mobile', label: 'Mobile' },
   { id: 'ai', label: 'AI & Algorithms' },
@@ -57,9 +57,19 @@ export default function ProjectsPage() {
       result = result.filter((p) => {
         const text = (p.title + ' ' + p.role + ' ' + (p.technologies || []).join(' ')).toLowerCase();
         if (selectedFilter === 'unity') return text.includes('unity') || text.includes('3d') || text.includes('simulator');
-        if (selectedFilter === 'web') return text.includes('web') || text.includes('react') || text.includes('next.js') || text.includes('ecommerce');
+        if (selectedFilter === 'web') {
+          return (
+            /\bweb\b/.test(text) ||
+            text.includes('react') ||
+            text.includes('next.js') ||
+            text.includes('ecommerce') ||
+            text.includes('e-commerce') ||
+            text.includes('.net') ||
+            text.includes('asp.net')
+          );
+        }
         if (selectedFilter === 'mobile') return text.includes('android') || text.includes('kotlin') || text.includes('mobile');
-        if (selectedFilter === 'ai') return text.includes('ai') || text.includes('python') || text.includes('algorithm') || text.includes('puzzle');
+        if (selectedFilter === 'ai') return /\bai\b/.test(text) || text.includes('python') || text.includes('algorithm') || text.includes('puzzle');
         return true;
       });
     }
@@ -267,6 +277,12 @@ export default function ProjectsPage() {
                           : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
                       }
                     />
+                    {project.status === 'in-progress' && (
+                      <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/75 text-amber-300 border border-amber-400/40 backdrop-blur-md shadow-sm">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                        In Progress
+                      </span>
+                    )}
                   </div>
 
                   {/* Body Content */}

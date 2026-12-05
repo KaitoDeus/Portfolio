@@ -4,7 +4,7 @@ import ProjectsPage from '@/sections/Projects/ProjectsPage';
 export const metadata: Metadata = {
   title: 'Projects Showcase',
   description:
-    'Featured software and game projects by Võ Anh Khải (Kaito): 3D Driving Simulator, HabitFlow mobile app, 8-Puzzle AI Game, NeoShop e-commerce, and Game Caro.',
+    'Featured software, AI, and game projects by Võ Anh Khải (Kaito): JoyChick 95, NET-Tutos, VinFast EV Platform, HEART of CLASSY, Vietnam B2 Driving Simulator, and HabitFlow.',
   alternates: {
     canonical: '/projects',
   },

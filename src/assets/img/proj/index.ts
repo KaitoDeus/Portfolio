@@ -10,6 +10,8 @@ import projectHabitFlow from './project_habitflow.png';
 import project8Puzzle from './project_8puzzle.png';
 import projectHeartOfClassy from './project_heart_of_classy.webp';
 import projectVinFast from './project_vinfast.webp';
+import projectNetTutos from './project_net_tutos.webp';
+import projectJoyChick95 from './project_joychick95.webp';
 
 export {
   projectCaro,
@@ -24,4 +26,6 @@ export {
   project8Puzzle,
   projectHeartOfClassy,
   projectVinFast,
+  projectNetTutos,
+  projectJoyChick95,
 };
