@@ -16,11 +16,11 @@ The project strictly follows the **Single Source of Truth** and **Clean Architec
   - `image`: Relative/static image import (`ImageSource` = `string | StaticImageData`).
   - `role`: Role title (e.g., Fullstack Web Developer, Desktop App Developer).
   - `link`: Live demo / production URL.
-  - `githubLink`: GitHub repository URL.
+  - `githubLink`: Primary / frontend GitHub repository URL.
+  - `backendGithubLink`: Optional secondary backend repository URL (used by merged projects such as `VinFast EV Platform`).
   - `status`: `'completed' | 'in-progress'`.
   - `technologies`: Array of technologies used (`string[]`).
   - `startDate`: Start date format (`YYYY-MM-DD`).
-  - `category`: Classification category (`'personal' | 'school' | 'unity'`).
 - **`ISkill`**:
   - `name`: Technology display name.
   - `icon`: Icon mapping key resolved via `iconMap` (`react-icons` or `lucide-react`).
@@ -33,41 +33,39 @@ The project strictly follows the **Single Source of Truth** and **Clean Architec
 
 ## 2. Component & Section Specifications
 
-### 2.1 Navigation & Header (`src/components/layout/Header.tsx`)
-- **Desktop Header**: Floating pill navigation bar centered at the top (`fixed top-0`, `backdrop-blur-2xl`, glassmorphic styling).
-- **Mobile/Tablet Dock**: Floating bottom dock (`fixed bottom-6`) with tactile icons and active indicator dot.
-- **Theme Synchronization**:
-  - Persisted in `localStorage` ('light' | 'dark').
-  - Synchronized with `.dark` CSS class on `document.documentElement`.
-  - Driven by React 19 `useSyncExternalStore` to eliminate hydration mismatches and prevent cascading renders.
-- **Active Section Tracking**: Dynamically tracks scroll offset `window.scrollY + window.innerHeight / 3` throttled with `requestAnimationFrame`.
+### 2.1 Navigation, Spatial Stage & Overlays
+- **Floating Header & Navigation (`src/components/layout/Header.tsx`, `Horizontal3DStage.tsx`)**: Top-right Zen Mode (`Eye`/`EyeOff`) and Theme Switcher buttons, desktop bottom progress rail (`Home`, `About`, `Skills`, `Projects`, `Contact`), and mobile bottom navigation dock. Supports mouse wheel scrolling, keyboard arrows, and touch swipes via `Portfolio3DContext`.
+- **Theme Synchronization**: Persisted in `localStorage` (`'light' | 'dark'`) synced with `.dark` CSS class on `document.documentElement` via `useSyncExternalStore`.
+- **Orbital Intro Preloader (`src/components/layout/IntroPreloader.tsx`)**: Full-screen loading veil synchronized with `document.fonts.ready` & `document.readyState`, dismissing into Hero while firing `kaito:intro-done`.
+- **Morphing Custom Cursor (`src/components/common/CustomCursor.tsx`)**: `mix-blend-mode: difference` spring-tracked circle (`16px` -> `32px` -> `[data-cursor-text]` pill) leaving the native OS pointer visible.
 
 ### 2.2 Hero Section (`src/sections/Home/HomePage.tsx`)
-- **Typewriter Effect**: Cycles smoothly through developer roles (`roles`), deleting and typing characters with a blinking cursor.
-- **Call-to-Action (CTA)**: Quick smooth-scroll button navigating directly to the `#skills` section.
+- **Single-Role Typewriter Effect**: Continuously types, holds, erases, and re-types `Software Developer` (`HERO_ROLE`).
+- **Kinetic Metrics Trio**: Replaces static CTA buttons with three continuously rolling `+` stat counters (`Projects Built`, `Tech Stack`, `Certificates`) dynamically read from `portfolioService.getRawData()`.
+- **Visitor Counter & Scroll Cue**: Unique visitor badge (`ViewCounter`) and desktop glide cue navigating to `/about`.
 
 ### 2.3 About Section (`src/sections/About/AboutPage.tsx`)
-- High-resolution developer portrait with styled border and ambient drop shadow.
-- Info cards: Personal Details, Career Goals (Short-term & Long-term), Interests & Hobbies with dynamic Lucide icons.
+- High-resolution clickable portrait opening an animated zoom lightbox modal (`CertModal`).
+- Info cards: Personal Details, Career Goals (Short-term & Long-term, concise prose), and Hobbies with dynamic Lucide icons.
 - **Certificates Viewer (`CertModal`)**: Clickable certificate thumbnails launching an animated Framer Motion zoom modal.
-- **Timeline Cards (`TimelineCard`)**: Structured presentation of academic degrees and professional career with automatic markdown link parsing `[label](url)`.
+- **Timeline Cards (`TimelineCard`)**: Tabbed `Work` / `Edu` switcher displaying `FPT Software` (`AI for Coding` — Project `AIPSO`), `Jollibee`, `HEART of CLASSY`, `TELI Viettel`, and `UTH` / `Ho Chi Minh Vocational College` education entries with markdown link parsing.
 
 ### 2.4 Skills Section (`src/sections/Skills/SkillsPage.tsx`)
-- **Terminal Simulator**: Simulated interactive terminal typing `$ nickname: kaitodeus` and outputting system environment specs (OS, Shell, Editor, Focus).
-- **Infinite Tech Ribbon (`TechMarquee`)**: Continuous 60fps CSS marquee rendering high-contrast technology icons with floating hover tooltips.
+- **Terminal Simulator**: Simulated terminal typing `$ status --profile kaito` alongside category filter pills (`All Stack`, `Core / 3D`, `Frontend`, `Backend`, `Database`, `DevOps`, `Tools`) and search.
+- **Devicon Icon Matrix**: Resolves crisp official SVG icons via `src/shared/lib/devicon.ts` with letter-monogram fallback on error.
 
 ### 2.5 Projects Section (`src/sections/Projects/ProjectsPage.tsx`)
-- **Category Filter Tabs**: Instant filtering by category (`All`, `Personal Projects`, `School Projects`, `Unity Developer`).
-- **Pagination (`Pagination`)**: Configured at 6 projects per page using the `usePagination` custom hook.
-- **Project Cards**: Responsive cards displaying thumbnail, tech stack tags, GitHub link button, and Live Demo button.
+- **Category Filter Tabs**: Filters by `All Projects`, `Unity Games` (`unity | 3d | simulator`), `Web Apps` (`/\bweb\b/ | react | next.js | ecommerce | e-commerce | .net | asp.net`), `Mobile` (`android | kotlin | mobile`), and `AI & Algorithms` (`/\bai\b/ | python | algorithm | puzzle`), plus live search and `Newest` / `Oldest` sort.
+- **Pagination**: 3 projects per page animated horizontally via Framer Motion.
+- **Project Cards**: Clean cover thumbnails (special centered framing for mobile portrait `HabitFlow`), concise technology pills, 1-or-2 GitHub buttons (`Source Code` / `FE Code` + `BE Code`), and `Live Demo` / `Get Installer` action.
 
-### 2.6 Contact & AI Chatbot Section (`src/sections/Contact/ContactPage.tsx`)
-- Social media profile links (LinkedIn, GitHub, Email).
-- **AI Chat Assistant**:
-  - Powered by Google Gemini 3.8 Flash via Next.js Server Route Handler (`/api/chat`).
-  - Pre-prompted with structured contextual information from `portfolioData.ts`.
-  - Quick question pills ('Work', 'About me', 'Projects', 'Contact').
-  - Real-time chat stream parser automatically formatting URLs, GitHub/LinkedIn links, and mailto links.
+### 2.6 Contact, CV Viewer & AI Chatbot (`src/sections/Contact/ContactPage.tsx`)
+- Direct contact cards (Email, Phone/Zalo with clipboard copy, Location).
+- **Online Presence & CV Button**: Horizontal action pills (`LinkedIn`, `GitHub`, `Mail`, and **`CV`** linking directly to `/Vo_Anh_Khai_CV.pdf` in a new browser tab/window with `data-cursor-text="Open PDF"`).
+- **AI Chat Assistant**: Powered by Google Gemini 3.8 Flash (`gemini-2.5-flash` / `gemini-flash-latest` fallback) via `/api/chat`, grounded with live data from `portfolioData.ts` (including FPT Software `AIPSO` and UTH `GPA: 3.22`).
+
+### 2.7 Branded Error States (`ErrorStatePage.tsx`)
+- Reusable glassmorphism error pages at `/403` (`/forbidden`), `/404` (`not-found.tsx`), and `/500` (`/server-error`, `error.tsx`, `global-error.tsx`).
 
 ### 2.8 Local Admin CMS Dashboard (`src/app/admin/page.tsx`)
 - **Visual Interface**: Full CRUD dashboard for Projects, Skills, Education/Career Timeline, Certificates, and Profile Info.

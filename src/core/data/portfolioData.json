@@ -69,12 +69,12 @@
   ],
   "education": [
     {
-      "year": "September 2023 - June 2027",
+      "year": "September 2023 - Present",
       "title": "UTH - University of Transport Ho Chi Minh City",
       "location": "Ho Chi Minh City, Vietnam",
       "subtitle": "Bachelor's Degree, Information Technology",
       "logo": "/assets/logo/logo-UTH.webp",
-      "extra": "English B2 Level - Good at listening and reading skills",
+      "extra": "GPA: 3.22 (Very Good) | English B2 Level - Good at listening and reading skills",
       "details": []
     },
     {
@@ -83,7 +83,7 @@
       "location": "Ho Chi Minh City, Vietnam",
       "subtitle": "Intermediate Degree, IT (Software Application)",
       "logo": "/assets/logo/Logo-CĐN.webp",
-      "extra": "Graduation Project: [FARMER KUN's STORE](https://kenkaneki395.wixsite.com/site)",
+      "extra": "Top Graduated | Graduation Project: [FARMER KUN's STORE](https://kenkaneki395.wixsite.com/site)",
       "details": []
     }
   ],
@@ -91,10 +91,10 @@
     {
       "year": "October 2026 - Present",
       "title": "FPT Software",
-      "location": "Ho Chi Minh City, Vietnam (Remote)",
-      "subtitle": "Software Engineer Intern",
+      "location": "Remote (Online)",
+      "subtitle": "AI for Coding (Tech Incubator Program)",
       "logo": "/assets/logo/logo-FPT.svg",
-      "extra": "- Working as a Software Engineer Intern at FPT Software (Remote).\n- Participating in modern software engineering practices, agile collaboration, and enterprise project workflows.",
+      "extra": "Project: AIPSO (AI-driven Project Scaffolding Orchestrator)\n- Selected for FPT Software's university technology incubator program (certified via FPT Talent Assessment), practicing enterprise Agile/Scrum workflows and software engineering standards under FPT mentor guidance.\n- Co-designing AIPSO (Topic: AI-Driven Project Scaffolding from Software Requirements)—an AI orchestration tool aimed at automating project structure and boilerplate generation directly from software requirement specifications.\n- Conducting requirement analysis (SRS), workflow modeling, and architecture evaluation in the inception phase ahead of technology stack finalization and sprint implementation.",
       "details": []
     },
     {

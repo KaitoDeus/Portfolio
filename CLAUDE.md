@@ -44,7 +44,10 @@ npm run lint
 ```text
 src/
 ├── app/                  # Next.js App Router (Layout, Page, Global CSS, API Routes)
-│   ├── (routes)/         # Multi-page views (/, /about, /skills, /projects, /contact)
+│   ├── (routes)/         # Portfolio views (/, /about, /skills, /projects, /contact)
+│   ├── 403/, forbidden/  # Branded 403 Forbidden error routes
+│   ├── server-error/     # Branded 500 Internal Server Error route + error.tsx / global-error.tsx
+│   ├── not-found.tsx     # Branded 404 Not Found error page
 │   ├── admin/            # Protected Admin Dashboard & Security Login Gate
 │   ├── api/
 │   │   ├── admin/        # Portfolio live mutation & upload endpoints
@@ -55,20 +58,22 @@ src/
 │   ├── layout.tsx        # Root Layout with Font & SEO Metadata
 │   └── page.tsx          # Root Page assembling MainLayout and Sections
 ├── components/           # Reusable UI building blocks
-│   ├── common/           # Section, Pagination, ViewCounter
-│   ├── layout/           # MainLayout, CosmicBackground, ThreeTransitionCanvas, Horizontal3DStage, Header
+│   ├── common/           # CustomCursor, ErrorStatePage, InteractiveParticles, PageHeader, Pagination, Section, ViewCounter
+│   ├── layout/           # MainLayout, CosmicBackground, ThreeTransitionCanvas, Horizontal3DStage, IntroPreloader, Header, Footer
 │   └── ui/               # Badge, Button, Card, Input, Textarea, Separator
 ├── core/                 # Domain logic and data layer (Clean Architecture)
-│   ├── config/           # AI system prompt & configuration constants
-│   ├── data/             # Static portfolio data, analytics.json, security_logs.json
+│   ├── config/           # AI system prompt & configuration constants (aiConfig.ts)
+│   ├── data/             # portfolioData.json, portfolioData.ts, analytics.json, security_logs.json
 │   ├── models/           # TypeScript interfaces & types (PortfolioModels.ts)
 │   └── services/         # Services (PortfolioService Singleton, ChatService)
 ├── sections/             # Landscape-oriented horizontal sections (Home, About, Skills, Projects, Contact)
 ├── shared/               # Global utilities, context, and custom hooks
 │   ├── context/          # Portfolio3DContext (activeIndex, history sync, Zen mode UI toggle)
-│   ├── hooks/            # Custom hooks (useProjects, usePagination)
-│   └── lib/              # Utility functions (analytics.ts, auth.ts, utils.ts)
+│   ├── hooks/            # Custom hooks (usePageTitle, usePagination, useProjects)
+│   └── lib/              # Utility functions (analytics.ts, auth.ts, devicon.ts, utils.ts)
 └── assets/               # Static images, logos, avatars, certs
+public/
+└── Vo_Anh_Khai_CV.pdf    # Canonical 2-page A4 CV PDF served at /Vo_Anh_Khai_CV.pdf
 ```
 
 ---
@@ -99,9 +104,12 @@ src/
 ### Styling, 3D Layering & Design System
 - **Root Z-Index Layer Order** in `MainLayout.tsx`:
   - `CosmicBackground` (`z-0`): 1080p looping MP4 + animated WebP/GIF fallback.
-  - `ThreeTransitionCanvas` (`z-10`): WebGL particles, depth grid, and 3D wireframe landmarks strictly behind all UI cards.
+  - `ThreeTransitionCanvas` (`z-10`): Custom GLSL soft circular bokeh shader (`580` particles across 3 optical depth tiers), perspective depth grid, and 3D wireframe landmarks strictly behind all UI cards.
   - `<main>` (`z-20`): Horizontal 3D perspective stage (`Horizontal3DStage.tsx`) and landscape sections.
   - Floating Controls (`z-40`/`z-50`): Top-right Zen Eye toggle + Theme Switcher, Desktop bottom slide rail, Mobile bottom nav.
+  - `IntroPreloader` (`z-[99990]`): Full-screen orbital bokeh loading curtain with click/`Esc` skip and `kaito:intro-done` completion event.
+  - `CustomCursor` (`z-[999999]`): Desktop Framer Motion spring pointer overlay (`mix-blend-mode: difference`, `[data-cursor-text]` pill morphing, native OS cursor preserved).
+- **CV Synchronization**: When updating candidate projects, timeline, or CV formatting, keep `Vo_Anh_Khai_CV.docx`, `public/Vo_Anh_Khai_CV.pdf`, and `src/core/data/portfolioData.json` aligned (strictly max 2 A4 pages, Times New Roman, `2×2` borderless tables, reverse-chronological projects).
 - Use semantic Tailwind tokens defined in `src/app/globals.css` (`bg-background`, `text-foreground`, `bg-card`, `border-border`, `text-muted-foreground`).
 - Support both Light and Dark themes seamlessly.
 - Use `cn()` helper from `@/shared/lib/utils` for conditional class joining with `clsx` and `tailwind-merge`.

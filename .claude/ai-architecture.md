@@ -58,7 +58,9 @@ The AI integration follows a **Secure Proxy / Backend-for-Frontend (BFF)** patte
 - **Location**: `src/app/api/chat/route.ts`
 - **Authentication**: Key-based server-side authentication with Google Generative AI API.
 
-#### Request Schema:
+#### Request Schema & Model Fallback (`src/app/api/chat/route.ts`):
+Tries `candidateModels` sequentially (`gemini-3.8-flash` -> `gemini-2.5-flash` -> `gemini-flash-latest`) and strips markdown asterisks (`text.replace(/\*/g, '')`) before returning JSON (`{ text, modelUsed }`):
+
 ```typescript
 interface IChatRequest {
   message: string;
@@ -74,7 +76,8 @@ interface IChatRequest {
 **Success (HTTP 200)**:
 ```json
 {
-  "text": "Vo Anh Khai is a third-year IT student at UTH specializing in Fullstack and Software Development."
+  "text": "Vo Anh Khai is a final-year IT student at UTH and AI for Coding Intern at FPT Software.",
+  "modelUsed": "gemini-3.8-flash"
 }
 ```
 
@@ -106,24 +109,28 @@ export const AI_CONFIG = {
 
 ## 4. Prompt Engineering & Grounding Architecture
 
-To guarantee high factual accuracy and avoid hallucinations, the system injects dynamic context derived from the single source of truth (`portfolioData.ts`):
+To guarantee high factual accuracy and avoid hallucinations, `ContactPage.tsx` injects dynamic context derived from the single source of truth (`portfolioData.ts` / `portfolioData.json`):
 
 ```typescript
-const systemPrompt = `You are a helpful AI assistant for ${name}'s portfolio (English: Khai, Vietnamese: Khải). 
+const systemPrompt = `You are a helpful AI assistant for ${name}'s portfolio (English: Khai, Vietnamese: Khải, nickname: Kaito). 
 Your goal is to provide helpful, polite, and detailed information about Khải's skills, projects, and professional background.
 
 About Khải:
-- Software Engineer student at UTH.
-- Interests: Game Development, Fullstack Web, and AI.
-- Core Skills: ${skills.map(s => s.name).join(', ')}.
+- AI for Coding (Tech Incubator Program) at FPT Software (Remote, October 2026 - Present), co-designing AIPSO (AI-driven Project Scaffolding Orchestrator; topic: AI-Driven Project Scaffolding from Software Requirements).
+- Final-year IT Student at University of Transport Ho Chi Minh City (UTH, GPA: 3.22 - Very Good, English B2); Top Graduated in IT (Software Application) at Ho Chi Minh Vocational College.
+- Part-Time Crew Member at Jollibee Vietnam (September 2026 - Present).
+- Practical experience in Full-stack Web Development, Game Development (Unity 2D/3D), Native Android, and AI.
+- Top & Core Skills: WebGL, Unity, Rigid Body Dynamics, ${skills.map((s) => s.name).join(', ')}.
 
 Projects Highlights:
-${projects.map(p => `- ${p.title}: Built with ${p.technologies.join(', ')}.`).join('\n')}
+${projects.map((p) => `- ${p.title} (${p.role}): Built with ${p.technologies.join(', ')}.`).join('\n')}
 
 Contact & Links:
-- LinkedIn: ${socialLinks.find(l => l.platform === 'linkedin')?.url || 'N/A'}
-- GitHub: ${socialLinks.find(l => l.platform === 'github')?.url || 'N/A'}
-- Email: mailto:${socialLinks.find(l => l.platform === 'mail')?.url.replace('mailto:', '') || 'N/A'}
+- LinkedIn: ${socialLinks.find((l) => l.platform === 'linkedin')?.url || 'https://www.linkedin.com/in/kaitodeus'}
+- GitHub: ${socialLinks.find((l) => l.platform === 'github')?.url || 'https://github.com/KaitoDeus'}
+- Email: ${personalInfo.email || 'khaivo300605@gmail.com'}
+- Phone: ${personalInfo.phone || '0902316248'}
+- CV (PDF): Available on the Contact page (/Vo_Anh_Khai_CV.pdf)
 
 Guidelines:
 - ALWAYS keep each link on a NEW SEPARATE LINE.

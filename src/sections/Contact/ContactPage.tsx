@@ -91,20 +91,21 @@ export default function ContactPage() {
       Your goal is to provide helpful, polite, and detailed information about Khải's skills, projects, and professional background.
 
       About Khải:
-      - Software Engineer Intern at FPT Software (Remote, October 2026 - Present).
-      - Senior IT Student at University of Transport Ho Chi Minh City (UTH, 2023 - 2027).
+      - AI for Coding (Tech Incubator Program) at FPT Software (Remote, October 2026 - Present), co-designing AIPSO (AI-driven Project Scaffolding Orchestrator; topic: AI-Driven Project Scaffolding from Software Requirements).
+      - Final-year IT Student at University of Transport Ho Chi Minh City (UTH, GPA: 3.22 - Very Good, English B2); Top Graduated in IT (Software Application) at Ho Chi Minh Vocational College.
       - Part-Time Crew Member at Jollibee Vietnam (September 2026 - Present).
-      - Practical experience in Full-stack Web Development, Game Development, and AI.
+      - Practical experience in Full-stack Web Development, Game Development (Unity 2D/3D), Native Android, and AI.
       - Top & Core Skills: WebGL, Unity, Rigid Body Dynamics, ${skills.map((s) => s.name).join(', ')}.
 
       Projects Highlights:
-      ${projects.map((p) => `- ${p.title}: Built with ${p.technologies.join(', ')}.`).join('\n')}
+      ${projects.map((p) => `- ${p.title} (${p.role}): Built with ${p.technologies.join(', ')}.`).join('\n')}
 
       Contact & Links:
       - LinkedIn: ${socialLinks.find((l) => l.platform === 'linkedin')?.url || 'https://www.linkedin.com/in/kaitodeus'}
       - GitHub: ${socialLinks.find((l) => l.platform === 'github')?.url || 'https://github.com/KaitoDeus'}
       - Email: ${personalInfo.email || 'khaivo300605@gmail.com'}
       - Phone: ${personalInfo.phone || '0902316248'}
+      - CV (PDF): Available on the Contact page (/Vo_Anh_Khai_CV.pdf)
 
       Guidelines:
       - ALWAYS keep each link on a NEW SEPARATE LINE.

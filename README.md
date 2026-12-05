@@ -15,11 +15,17 @@ The system emphasizes high code quality, strict TypeScript typing, optimized ass
 ## Core Capabilities
 
 ### 3D Spatial Horizontal Navigation
-A Three.js WebGL spatial scene layered behind a CSS 3D perspective stage delivers smooth horizontal transitions across five landscape-oriented sections (`Home`, `About`, `Skills`, `Projects`, `Contact`) triggered by mouse wheel scrolling, keyboard arrows, touch swipes, or bottom slide controls.
+A custom Three.js WebGL spatial scene (`ThreeTransitionCanvas.tsx`) layered behind a CSS 3D perspective stage delivers smooth horizontal transitions across five landscape-oriented sections (`Home`, `About`, `Skills`, `Projects`, `Contact`) triggered by mouse wheel scrolling, keyboard arrows, touch swipes, or bottom slide controls.
+
+### Intro Preloader, Custom Cursor & Hero Kinetics
+- **Orbital Bokeh Intro (`IntroPreloader.tsx`)**: Smooth progress-synced initial splash overlay featuring an animated SVG `K` monogram orbit ring, theme-aware ambient glow, and click/`Esc` early dismissal.
+- **Morphing Cursor (`CustomCursor.tsx`)**: Desktop-only Framer Motion spring pointer overlay using `mix-blend-mode: difference` and `[data-cursor-text]` contextual pill morphing without hiding the native OS cursor.
+- **Kinetic Hero (`HomePage.tsx`)**: Continuous `Software Developer` typewriter headline paired with rolling `+` portfolio metrics (`Projects Built`, `Tech Stack`, `Certificates`) synced with intro exit.
 
 ### Landscape Section Design & Zen Mode
-- **Widescreen-First Layouts**: Bento-grid profile overview, split terminal and skill matrix, 3-per-page paginated project gallery, and split communication hub designed to fit within desktop viewports without vertical page clutter.
+- **Widescreen-First Layouts**: Bento-grid profile overview (`About` with high-res avatar/certificate lightbox modals and `Work`/`Edu` switcher), split interactive terminal and icon matrix (`Skills` via Devicon CDN), 3-per-page paginated showcase (`Projects`, 11 builds across Unity 2D/3D, Full-Stack Web, Mobile, and AI), and split communication hub (`Contact` with direct `CV` PDF tab button and Gemini AI Q&A).
 - **Full HD Ambient Layer & Zen Toggle**: Optimized 1080p looping background paired with a dedicated visibility toggle (`Eye` / `EyeOff`) that hides or restores all UI overlays and navigation.
+- **Branded Error States**: Consistent glassmorphism error views for `/403` (`/forbidden`), `/404` (`not-found.tsx`), and `/500` (`/server-error`, `error.tsx`, `global-error.tsx`).
 
 ### Interactive Terminal System
 A simulated terminal interface replicating retro-futuristic arcade operating system environments. It processes simulated diagnostic commands, renders real-time system specifications, and outlines development specializations.
@@ -32,7 +38,7 @@ A serverless analytics engine that tracks unique visits using cryptographic IP h
 
 ### Visual Architecture & Design
 - **Theme Synchronization**: Dual-mode (Light and Dark) architecture with persistent client-state hydration.
-- **Three.js 3D Graphics**: Hardware-accelerated 3D spatial particles, perspective depth grid, and wireframe polyhedra responding dynamically to camera flight and pointer parallax.
+- **Three.js 3D Graphics**: Hardware-accelerated 3D soft circular Gaussian bokeh shader (`580` particles across 3 optical depth-of-field tiers with theme-adaptive `AdditiveBlending`/`NormalBlending`), perspective depth grid, and wireframe polyhedra responding dynamically to camera flight, `prefers-reduced-motion`, and pointer parallax.
 - **Motion & Typography**: Hardware-accelerated transitions via Framer Motion paired with optimized Google Fonts delivery and viewport-adaptive typography scaling.
 
 ---
@@ -58,7 +64,7 @@ The codebase is structured following Clean Architecture principles, ensuring dec
 | **Animation & Graphics** | Three.js (WebGL), Framer Motion, Full HD Video & Animated WebP |
 | **AI Integration** | Google Gemini API (Server Route Handler) |
 | **Data & Caching** | Upstash Redis (REST API), Structured JSON |
-| **Security Standards** | HMAC-SHA256 Token Verification, Edge Middleware Guards |
+| **Documentation & CV Sync** | Synchronized 2-page A4 CV (`Vo_Anh_Khai_CV.docx` & `public/Vo_Anh_Khai_CV.pdf`) |
 
 ---
 
