@@ -10,7 +10,8 @@ import {
   MapPin, 
   Copy, 
   Check, 
-  Bot
+  Bot,
+  FileText
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -251,6 +252,17 @@ export default function ContactPage() {
                     </a>
                   );
                 })}
+                <a
+                  href="/Vo_Anh_Khai_CV.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor-text="Open PDF"
+                  title="Open CV (PDF) in new tab"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-secondary/80 border border-border/60 hover:border-foreground/50 hover:bg-foreground hover:text-background text-foreground text-xs font-semibold transition-all shadow-xs"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>CV</span>
+                </a>
               </div>
             </div>
 
