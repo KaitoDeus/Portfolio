@@ -277,12 +277,6 @@ export default function ProjectsPage() {
                           : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
                       }
                     />
-                    {project.status === 'in-progress' && (
-                      <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/75 text-amber-300 border border-amber-400/40 backdrop-blur-md shadow-sm">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                        In Progress
-                      </span>
-                    )}
                   </div>
 
                   {/* Body Content */}
