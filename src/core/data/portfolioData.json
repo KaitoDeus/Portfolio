@@ -94,7 +94,7 @@
       "location": "Remote (Online)",
       "subtitle": "AI for Coding (Tech Incubator Program)",
       "logo": "/assets/logo/logo-FPT.svg",
-      "extra": "Project: AIPSO (AI-driven Project Scaffolding Orchestrator)\n- Selected for FPT Software's university technology incubator program (certified via FPT Talent Assessment), practicing enterprise Agile/Scrum workflows and software engineering standards under FPT mentor guidance.\n- Co-designing AIPSO (Topic: AI-Driven Project Scaffolding from Software Requirements)—an AI orchestration tool aimed at automating project structure and boilerplate generation directly from software requirement specifications.\n- Conducting requirement analysis (SRS), workflow modeling, and architecture evaluation in the inception phase ahead of technology stack finalization and sprint implementation.",
+      "extra": "Project: AIPSO (AI-driven Project Scaffolding Orchestrator) — [GitHub](https://github.com/Congtai308/Ai-Driven-Project-Scaffolding)\n- Selected for FPT Software's university technology incubator program (certified via FPT Talent Assessment), practicing enterprise Agile/Scrum workflows and software engineering standards under FPT mentor guidance.\n- Co-developing AIPSO (AI-Driven Project Scaffolding from Software Requirements) — a TypeScript VS Code / Antigravity multi-agent extension monorepo automating SRS analysis, architecture design, deterministic project scaffolding, and automated builds.\n- Owned P3 Scaffold, Harness & Validator modules (TypeScript, React, NestJS, Prisma, PostgreSQL, Docker, Zod Blueprints), shipping the PoC golden package (0 Validator errors) and Claude Code harness validation.",
       "details": []
     },
     {
