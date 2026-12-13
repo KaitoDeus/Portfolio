@@ -29,7 +29,7 @@ const SkillIcon = ({ skill }: { skill: ISkill }) => {
         alt={skill.name}
         loading="lazy"
         decoding="async"
-        className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-110 shrink-0"
+        className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
         onError={() => setHasError(true)}
       />
     );
@@ -91,7 +91,7 @@ const TerminalContent = () => {
             </span>
           </div>
           <div className="flex items-center gap-2 text-emerald-500 font-medium text-xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
             <span>Environment operational • Production ready</span>
           </div>
         </div>
@@ -180,14 +180,14 @@ export default function SkillsPage() {
                   <span>~/kaito/specs</span>
                 </span>
               </div>
-              <span className="text-muted-foreground/60 text-[10px] font-mono">bash</span>
+              <span className="text-muted-foreground/70 text-xs font-mono">bash</span>
             </div>
             <TerminalContent />
           </Card>
 
           {/* Category Filter Panel */}
-          <Card className="border-border/60 bg-card/65 backdrop-blur-xl shadow-lg rounded-2xl p-4 flex flex-col gap-3 grow overflow-y-auto py-4">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+          <Card className="border-border/60 bg-card/65 backdrop-blur-md shadow-sm rounded-2xl p-4 flex flex-col gap-3 grow overflow-y-auto py-4">
+            <span className="text-xs font-semibold tracking-wide text-muted-foreground">
               Categories
             </span>
             <div className="flex flex-wrap gap-2">
@@ -207,7 +207,7 @@ export default function SkillsPage() {
                   >
                     <span>{cat.label}</span>
                     <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                      className={`text-xs px-1.5 py-0.5 rounded-full ${
                         isActive
                           ? 'bg-background/20 text-background'
                           : 'bg-background/60 text-muted-foreground'
@@ -223,9 +223,9 @@ export default function SkillsPage() {
         </div>
 
         {/* Right Panel: Compact Skill Matrix */}
-        <Card className="lg:col-span-8 border-border/60 bg-card/55 backdrop-blur-xl shadow-lg rounded-2xl p-4 sm:p-5 lg:h-full overflow-y-auto py-4">
+        <div className="lg:col-span-8 lg:h-full overflow-y-auto pr-1">
           {filteredSkills.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center py-12 border border-dashed border-border/60 rounded-2xl p-6 space-y-3">
+            <div className="h-full flex flex-col items-center justify-center text-center py-12 border border-dashed border-border/60 rounded-2xl p-6 space-y-3 bg-card/55 backdrop-blur-md">
               <p className="text-base font-semibold text-foreground">
                 No technologies match your filter
               </p>
@@ -248,16 +248,16 @@ export default function SkillsPage() {
               {filteredSkills.map((skill) => (
                 <Card
                   key={skill.name}
-                  className="border-border/60 bg-card/70 hover:border-foreground/40 hover:shadow-md transition-all duration-300 group p-3 flex flex-col items-center text-center justify-center gap-2.5 py-3"
+                  className="border-border/60 bg-card/75 backdrop-blur-md hover:border-foreground/40 hover:shadow-md transition-all duration-300 group p-3 flex flex-col items-center text-center justify-center gap-2.5 py-3"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-secondary/60 border border-border/40 flex items-center justify-center p-2 group-hover:scale-110 transition-transform shadow-xs">
+                  <div className="w-12 h-12 rounded-xl bg-secondary/60 flex items-center justify-center p-2 group-hover:bg-secondary transition-colors">
                     <SkillIcon skill={skill} />
                   </div>
                   <div className="min-w-0 w-full">
-                    <h4 className="font-bold text-xs sm:text-sm text-foreground truncate group-hover:underline">
+                    <h2 className="font-bold text-xs sm:text-sm text-foreground truncate group-hover:underline">
                       {skill.name}
-                    </h4>
-                    <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider block mt-0.5">
+                    </h2>
+                    <span className="text-xs font-medium text-muted-foreground capitalize block mt-0.5">
                       {skill.category}
                     </span>
                   </div>
@@ -265,7 +265,7 @@ export default function SkillsPage() {
               ))}
             </div>
           )}
-        </Card>
+        </div>
       </div>
     </section>
   );

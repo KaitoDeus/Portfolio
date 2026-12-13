@@ -124,7 +124,7 @@ export default function AboutPage() {
                   alt={personalInfo.fullname}
                   loading="eager"
                   decoding="sync"
-                  className="w-24 h-24 object-cover object-top transition-transform duration-300 group-hover/avatar:scale-105"
+                  className="w-24 h-24 object-cover object-top"
                 />
                 <span className="absolute inset-0 bg-black/0 group-hover/avatar:bg-black/25 transition-colors flex items-center justify-center">
                   <ZoomIn className="w-5 h-5 text-white opacity-0 group-hover/avatar:opacity-100 transition-opacity drop-shadow-md" />
@@ -137,7 +137,7 @@ export default function AboutPage() {
                 <p className="text-xs text-muted-foreground font-medium">
                   {personalInfo.careerObjective || 'Software & Game Developer'}
                 </p>
-                <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground mt-1">
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
                   <MapPin className="w-3 h-3 shrink-0" />
                   <span className="truncate">{personalInfo.address}</span>
                 </div>
@@ -158,7 +158,7 @@ export default function AboutPage() {
 
             {/* Hobbies Strip */}
             <div className="pt-2 border-t border-border/40 space-y-2">
-              <span className="text-[10px] uppercase tracking-wider font-bold text-muted-foreground block">
+              <span className="text-xs font-semibold tracking-wide text-muted-foreground block">
                 Interests &amp; Passions
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -168,7 +168,7 @@ export default function AboutPage() {
                     <Badge
                       key={index}
                       variant="secondary"
-                      className="px-2.5 py-1 text-[11px] font-semibold bg-secondary/80 border border-border/50 text-foreground"
+                      className="px-2.5 py-1 text-xs font-semibold bg-secondary/80 text-foreground"
                     >
                       <Icon className="w-3 h-3 mr-1" />
                       {hobby.title}
@@ -192,15 +192,15 @@ export default function AboutPage() {
               <span>Journey</span>
             </CardTitle>
 
-            <div className="flex items-center p-0.5 rounded-full bg-secondary/80 border border-border/50 text-[11px] font-semibold">
+            <div className="flex items-center gap-1 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setTimelineTab('career')}
                 className={cn(
-                  'px-3 py-1 rounded-full transition-all cursor-pointer',
+                  'px-3 py-1 rounded-full transition-colors cursor-pointer',
                   timelineTab === 'career'
-                    ? 'bg-foreground text-background shadow-xs font-bold'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'bg-foreground text-background font-bold'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60'
                 )}
               >
                 Work ({career.length})
@@ -209,10 +209,10 @@ export default function AboutPage() {
                 type="button"
                 onClick={() => setTimelineTab('education')}
                 className={cn(
-                  'px-3 py-1 rounded-full transition-all cursor-pointer',
+                  'px-3 py-1 rounded-full transition-colors cursor-pointer',
                   timelineTab === 'education'
-                    ? 'bg-foreground text-background shadow-xs font-bold'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'bg-foreground text-background font-bold'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60'
                 )}
               >
                 Edu ({education.length})
@@ -283,34 +283,34 @@ export default function AboutPage() {
                   <Award className="w-4 h-4" />
                   <span>Certificates</span>
                 </span>
-                <span className="text-[11px] text-muted-foreground font-mono">
+                <span className="text-xs text-muted-foreground font-mono">
                   {certificates.length}
                 </span>
               </CardTitle>
             </CardHeader>
-            <CardContent className="p-3.5 overflow-y-auto grow space-y-2.5">
+            <CardContent className="px-4 py-2 overflow-y-auto grow divide-y divide-border/40">
               {certificates.map((cert, index) => {
                 const certImgSrc = getImageSrc(cert.image);
                 return (
                   <div
                     key={index}
                     data-cursor-text="View Cert"
-                    className="flex items-center gap-3 p-2.5 rounded-xl bg-secondary/40 border border-border/40 hover:bg-secondary/80 hover:border-foreground/30 transition-all cursor-pointer group/cert"
+                    className="flex items-center gap-3 py-2.5 px-1.5 rounded-lg hover:bg-secondary/50 transition-colors cursor-pointer group/cert"
                     onClick={() => setSelectedCert(cert)}
                   >
-                    <div className="w-14 h-11 rounded-lg overflow-hidden bg-background/80 border border-border/40 shrink-0 flex items-center justify-center p-0.5">
+                    <div className="w-14 h-11 rounded-md overflow-hidden bg-background/80 shrink-0 flex items-center justify-center p-0.5">
                       <img
                         src={certImgSrc}
                         alt={cert.title}
                         loading="lazy"
-                        className="w-full h-full object-contain group-hover/cert:scale-105 transition-transform"
+                        className="w-full h-full object-contain"
                       />
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="font-semibold text-foreground group-hover/cert:underline text-xs line-clamp-2">
                         {cert.title}
                       </h3>
-                      <p className="text-[10px] text-muted-foreground mt-0.5 flex items-center gap-1">
+                      <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
                         <span>Verified Credential</span>
                         <ExternalLink className="w-2.5 h-2.5 opacity-60" />
                       </p>
@@ -339,10 +339,10 @@ function InfoRow({
   icon?: React.ElementType;
 }) {
   return (
-    <div className="flex items-start gap-2 p-2 rounded-lg bg-secondary/35 border border-border/30">
+    <div className="flex items-start gap-2.5 py-1">
       {Icon && <Icon className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />}
       <div className="min-w-0 flex-1">
-        <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold block">
+        <span className="text-xs text-muted-foreground font-medium block">
           {label}
         </span>
         <p className="font-semibold text-xs text-foreground truncate">{value}</p>

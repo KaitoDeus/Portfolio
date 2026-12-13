@@ -98,9 +98,9 @@ export function TimelineItemList({
             </div>
 
             <div className="grow min-w-0 space-y-1">
-              <h4 className="text-sm sm:text-base font-bold group-hover:text-foreground transition-colors leading-tight">
+              <h3 className="text-sm sm:text-base font-bold group-hover:text-foreground transition-colors leading-tight">
                 {item.title}
-              </h4>
+              </h3>
 
               {item.subtitle && (
                 <p className="text-muted-foreground text-xs font-medium">

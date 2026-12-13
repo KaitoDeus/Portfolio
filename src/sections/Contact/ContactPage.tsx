@@ -93,7 +93,6 @@ export default function ContactPage() {
       About Khải:
       - AI for Coding (Tech Incubator Program) at FPT Software (Remote, October 2026 - Present), co-developing AIPSO (AI-driven Project Scaffolding Orchestrator; VS Code/Antigravity multi-agent extension, GitHub: https://github.com/Congtai308/Ai-Driven-Project-Scaffolding) — owning Scaffold, Harness & Validator modules (TypeScript, React, NestJS, Prisma, PostgreSQL, Docker).
       - Final-year IT Student at University of Transport Ho Chi Minh City (UTH, GPA: 3.22 - Very Good, English B2); Top Graduated in IT (Software Application) at Ho Chi Minh Vocational College.
-      - Part-Time Crew Member at Jollibee Vietnam (September 2026 - Present).
       - Practical experience in Full-stack Web Development, Game Development (Unity 2D/3D), Native Android, and AI.
       - Top & Core Skills: WebGL, Unity, Rigid Body Dynamics, ${skills.map((s) => s.name).join(', ')}.
 
@@ -164,7 +163,7 @@ export default function ContactPage() {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-xs font-semibold tracking-wide text-muted-foreground block">
                       Email Address
                     </span>
                     <a
@@ -192,7 +191,7 @@ export default function ContactPage() {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-xs font-semibold tracking-wide text-muted-foreground block">
                       Phone / Zalo
                     </span>
                     <a
@@ -220,7 +219,7 @@ export default function ContactPage() {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-xs font-semibold tracking-wide text-muted-foreground block">
                       Location
                     </span>
                     <p className="text-sm font-semibold text-foreground">
@@ -234,7 +233,7 @@ export default function ContactPage() {
 
             {/* Social Network Profiles */}
             <div className="p-5 rounded-2xl bg-card/60 border border-border/60 backdrop-blur-md space-y-3">
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              <p className="text-xs font-semibold tracking-wide text-muted-foreground">
                 Online Presence
               </p>
               <div className="flex flex-wrap gap-2.5">
@@ -271,7 +270,7 @@ export default function ContactPage() {
 
           {/* Right Column: AI Chat Assistant (7 cols) */}
           <div className="lg:col-span-7 h-[460px] lg:h-full min-h-0">
-            <Card className="border-border/60 bg-card/70 backdrop-blur-2xl shadow-2xl rounded-3xl overflow-hidden flex flex-col h-full py-0 gap-0">
+            <Card className="border-border/60 bg-card/85 backdrop-blur-md shadow-sm rounded-3xl overflow-hidden flex flex-col h-full py-0 gap-0">
               {/* Chat Messages Body */}
               <div className="p-4 sm:p-6 overflow-y-auto grow space-y-4">
                 {messages.length === 0 ? (
@@ -280,9 +279,9 @@ export default function ContactPage() {
                       <Bot className="w-8 h-8" />
                     </div>
                     <div className="max-w-sm space-y-2">
-                      <h4 className="font-bold text-base text-foreground">
+                      <h2 className="font-bold text-base text-foreground">
                         Ask anything about Khải
-                      </h4>
+                      </h2>
                       <p className="text-xs text-muted-foreground leading-relaxed">
                         I can answer questions regarding his software skills, 3D game projects, education at UTH, or professional background.
                       </p>
@@ -315,9 +314,9 @@ export default function ContactPage() {
                     {isLoading && (
                       <div className="flex items-center gap-2 text-xs text-muted-foreground p-3 rounded-2xl bg-secondary/40 max-w-xs">
                         <div className="flex gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-foreground animate-bounce" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-foreground animate-bounce [animation-delay:0.2s]" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-foreground animate-bounce [animation-delay:0.4s]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-foreground animate-pulse" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-foreground animate-pulse [animation-delay:0.2s]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-foreground animate-pulse [animation-delay:0.4s]" />
                         </div>
                         <span>Thinking...</span>
                       </div>

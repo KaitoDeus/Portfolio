@@ -131,7 +131,7 @@ function RollingStatText({ value, label, durationMs }: StatMetric) {
         <span>{count}</span>
         <span className="text-sky-500 dark:text-sky-400 font-bold">+</span>
       </div>
-      <span className="mt-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground whitespace-nowrap">
+      <span className="mt-1.5 text-xs font-medium tracking-wide text-muted-foreground whitespace-nowrap">
         {label}
       </span>
     </div>
@@ -151,9 +151,6 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col items-center justify-center w-full h-full min-h-[calc(100vh-12rem)] px-4 sm:px-6 relative text-center">
-      {/* Subtle Ambient Radial Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[620px] h-[340px] sm:h-[460px] bg-foreground/[0.03] dark:bg-foreground/[0.04] rounded-full blur-3xl pointer-events-none -z-10" />
-
       <div className="max-w-4xl mx-auto flex flex-col items-center relative z-10 space-y-6 sm:space-y-8 my-auto">
         {/* Main Typography Headline */}
         <div className="space-y-3 sm:space-y-4">

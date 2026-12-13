@@ -1,7 +1,6 @@
 'use client';
 
 import { ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
 import Header from './Header';
 import CosmicBackground from './CosmicBackground';
 import ThreeTransitionCanvas from './ThreeTransitionCanvas';
@@ -50,13 +49,6 @@ function LayoutShell({ children }: MainLayoutProps) {
 }
 
 export default function MainLayout({ children }: MainLayoutProps) {
-  const pathname = usePathname();
-  const isAdmin = pathname?.startsWith('/admin');
-
-  if (isAdmin) {
-    return <main>{children}</main>;
-  }
-
   return (
     <Portfolio3DProvider>
       <LayoutShell>{children}</LayoutShell>

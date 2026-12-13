@@ -39,11 +39,6 @@ export default function Header() {
   const mounted = useSyncExternalStore(subscribeMounted, getMountedSnapshot, getMountedServerSnapshot);
   const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
 
-  // Do not render portfolio header on admin page
-  if (pathname?.startsWith('/admin')) {
-    return null;
-  }
-
   const isItemActive = (href: string, index: number) => {
     if (isDeckRoute) {
       return activeIndex === index;
@@ -84,7 +79,7 @@ export default function Header() {
           aria-label={isUiHidden ? 'Show page content' : 'Hide page content'}
           aria-pressed={isUiHidden}
           title={isUiHidden ? 'Show interface' : 'Hide interface'}
-          className="p-3.5 rounded-full bg-card/80 backdrop-blur-2xl border border-border/40 text-foreground hover:bg-foreground/10 hover:scale-105 transition-all duration-300 shadow-xl flex items-center justify-center cursor-pointer"
+          className="p-3.5 rounded-full bg-card/85 backdrop-blur-md border border-border/50 text-foreground hover:bg-foreground/10 hover:scale-105 transition-all duration-300 shadow-sm flex items-center justify-center cursor-pointer"
         >
           {isUiHidden ? (
             <EyeOff className="w-5 h-5 sm:w-6 sm:h-6 text-foreground/85 transition-transform duration-300" />
@@ -100,7 +95,7 @@ export default function Header() {
           data-cursor-text={mounted && theme === 'dark' ? 'Light' : 'Dark'}
           aria-label="Toggle Theme"
           title="Toggle Theme"
-          className="p-3.5 rounded-full bg-card/80 backdrop-blur-2xl border border-border/40 text-foreground hover:bg-foreground/10 hover:scale-105 transition-all duration-300 shadow-xl flex items-center justify-center cursor-pointer"
+          className="p-3.5 rounded-full bg-card/85 backdrop-blur-md border border-border/50 text-foreground hover:bg-foreground/10 hover:scale-105 transition-all duration-300 shadow-sm flex items-center justify-center cursor-pointer"
         >
           {mounted && theme === 'dark' ? (
             <Sun className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400 transition-transform duration-300 hover:rotate-45" />
@@ -118,7 +113,7 @@ export default function Header() {
           isUiHidden ? 'opacity-0 pointer-events-none translate-y-4' : 'opacity-100 translate-y-0'
         )}
       >
-        <div className="bg-card/90 backdrop-blur-3xl border border-border/40 p-1.5 rounded-[2rem] shadow-[0_10px_30px_rgba(0,0,0,0.2)] flex items-center justify-around">
+        <div className="bg-card/90 backdrop-blur-md border border-border/50 p-1.5 rounded-[2rem] shadow-md flex items-center justify-around">
           {navItems.map((item, index) => {
             const Icon = item.icon;
             const active = isItemActive(item.href, index);

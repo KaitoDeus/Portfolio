@@ -233,7 +233,7 @@ export default function IntroPreloader({ onComplete }: IntroPreloaderProps) {
                 animate={{ rotate: 360 }}
                 transition={{ duration: 2.6, repeat: Infinity, ease: 'linear' }}
               >
-                <span className="block w-2 h-2 rounded-full bg-sky-500 dark:bg-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.85)] mx-auto mt-[5px]" />
+                <span className="block w-2 h-2 rounded-full bg-sky-500 dark:bg-sky-300 mx-auto mt-[5px]" />
               </motion.div>
 
               {/* Center Minimal K Monogram */}
@@ -288,7 +288,7 @@ export default function IntroPreloader({ onComplete }: IntroPreloaderProps) {
             <div className="w-56 sm:w-64 flex flex-col gap-2.5">
               <div className="relative h-[2px] w-full rounded-full bg-foreground/10 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-foreground transition-[width] duration-75 ease-out"
+                  className="h-full rounded-full bg-foreground transition-[width] duration-75 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </div>

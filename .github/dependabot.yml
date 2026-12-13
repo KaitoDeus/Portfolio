@@ -1,0 +1,42 @@
+version: 2
+
+updates:
+  # Cập nhật thư viện npm hằng tuần, tự động mở Pull Request
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '08:00'
+      timezone: Asia/Ho_Chi_Minh
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: 'chore(deps)'
+      prefix-development: 'chore(deps-dev)'
+    groups:
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
+      nextjs:
+        patterns: ['next', 'eslint-config-next']
+      three:
+        patterns: ['three', '@types/three']
+      tailwind:
+        patterns: ['tailwindcss', '@tailwindcss/*', 'tw-animate-css']
+      eslint:
+        patterns: ['eslint', '@eslint/*', 'eslint-*', 'typescript-eslint', 'globals']
+
+  # Giữ các GitHub Actions luôn ở phiên bản mới
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '08:00'
+      timezone: Asia/Ho_Chi_Minh
+    labels:
+      - dependencies
+      - github-actions
+    commit-message:
+      prefix: 'chore(ci)'

@@ -267,7 +267,7 @@ export default function Horizontal3DStage() {
       {/* Desktop Bottom Horizontal Progress Rail */}
       <div
         className={cn(
-          'hidden lg:flex fixed bottom-7 left-1/2 -translate-x-1/2 z-40 items-center gap-3 px-4 py-2 rounded-full bg-card/80 backdrop-blur-2xl border border-border/50 shadow-2xl scale-110 transition-all duration-500',
+          'hidden lg:flex fixed bottom-7 left-1/2 -translate-x-1/2 z-40 items-center gap-3 px-4 py-2 rounded-full bg-card/85 backdrop-blur-md border border-border/50 shadow-md scale-110 transition-all duration-500',
           isUiHidden ? 'opacity-0 pointer-events-none translate-y-4' : 'opacity-100 translate-y-0'
         )}
       >

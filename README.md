@@ -1,105 +1,149 @@
-# Portfolio — Vo Anh Khai
+# Portfolio — Võ Anh Khải
 
-A personal portfolio web application engineered to showcase software engineering work, game development projects, technical proficiencies, and professional journey. The application is designed with an arcade-minimalist aesthetic, featuring an interactive command terminal, integrated artificial intelligence assistant, and privacy-focused visitor analytics.
+Trang portfolio cá nhân của Võ Anh Khải (Kaito), giới thiệu các dự án phần mềm, game, kỹ năng và hành trình nghề nghiệp. Giao diện theo phong cách arcade tối giản, có terminal tương tác, trợ lý AI và bộ đếm lượt truy cập tôn trọng quyền riêng tư.
 
----
-
-## Overview
-
-This project serves as the central digital showcase for Vo Anh Khai (Kaito). It combines clean architecture principles with modern web standards to deliver a responsive, performant, and accessible experience across desktop and mobile devices.
-
-The system emphasizes high code quality, strict TypeScript typing, optimized asset loading, and serverless edge compatibility.
+Trang web: [kaitodeus.vercel.app](https://kaitodeus.vercel.app/)
 
 ---
 
-## Core Capabilities
+## Tổng quan
 
-### 3D Spatial Horizontal Navigation
-A custom Three.js WebGL spatial scene (`ThreeTransitionCanvas.tsx`) layered behind a CSS 3D perspective stage delivers smooth horizontal transitions across five landscape-oriented sections (`Home`, `About`, `Skills`, `Projects`, `Contact`) triggered by mouse wheel scrolling, keyboard arrows, touch swipes, or bottom slide controls.
-
-### Intro Preloader, Custom Cursor & Hero Kinetics
-- **Orbital Bokeh Intro (`IntroPreloader.tsx`)**: Smooth progress-synced initial splash overlay featuring an animated SVG `K` monogram orbit ring, theme-aware ambient glow, and click/`Esc` early dismissal.
-- **Morphing Cursor (`CustomCursor.tsx`)**: Desktop-only Framer Motion spring pointer overlay using `mix-blend-mode: difference` and `[data-cursor-text]` contextual pill morphing without hiding the native OS cursor.
-- **Kinetic Hero (`HomePage.tsx`)**: Continuous `Software Developer` typewriter headline paired with rolling `+` portfolio metrics (`Projects Built`, `Tech Stack`, `Certificates`) synced with intro exit.
-
-### Landscape Section Design & Zen Mode
-- **Widescreen-First Layouts**: Bento-grid profile overview (`About` with high-res avatar/certificate lightbox modals and `Work`/`Edu` switcher), split interactive terminal and icon matrix (`Skills` via Devicon CDN), 3-per-page paginated showcase (`Projects`, 11 builds across Unity 2D/3D, Full-Stack Web, Mobile, and AI), and split communication hub (`Contact` with direct `CV` PDF tab button and Gemini AI Q&A).
-- **Full HD Ambient Layer & Zen Toggle**: Optimized 1080p looping background paired with a dedicated visibility toggle (`Eye` / `EyeOff`) that hides or restores all UI overlays and navigation.
-- **Branded Error States**: Consistent glassmorphism error views for `/403` (`/forbidden`), `/404` (`not-found.tsx`), and `/500` (`/server-error`, `error.tsx`, `global-error.tsx`).
-
-### Interactive Terminal System
-A simulated terminal interface replicating retro-futuristic arcade operating system environments. It processes simulated diagnostic commands, renders real-time system specifications, and outlines development specializations.
-
-### Contextual AI Assistant
-An integrated AI chat module powered by Google Gemini with resilient model fallback. The assistant is contextualized with profile, project, and background data, allowing visitors to inquire about technical capabilities, career milestones, and project implementations via natural language.
-
-### Verified Visitor Analytics
-A serverless analytics engine that tracks unique visits using cryptographic IP hashing and deduplication. Repeated reloads and automated requests within a 24-hour window are filtered out, preserving metric accuracy without compromising visitor privacy.
-
-### Visual Architecture & Design
-- **Theme Synchronization**: Dual-mode (Light and Dark) architecture with persistent client-state hydration.
-- **Three.js 3D Graphics**: Hardware-accelerated 3D soft circular Gaussian bokeh shader (`580` particles across 3 optical depth-of-field tiers with theme-adaptive `AdditiveBlending`/`NormalBlending`), perspective depth grid, and wireframe polyhedra responding dynamically to camera flight, `prefers-reduced-motion`, and pointer parallax.
-- **Motion & Typography**: Hardware-accelerated transitions via Framer Motion paired with optimized Google Fonts delivery and viewport-adaptive typography scaling.
+Dự án kết hợp nguyên tắc Clean Architecture với các chuẩn web hiện đại để cho trải nghiệm mượt, nhanh và dễ truy cập trên máy tính lẫn điện thoại. Mã nguồn dùng TypeScript ở chế độ nghiêm ngặt, tối ưu tải tài nguyên và tương thích môi trường serverless.
 
 ---
 
-## Architecture & Design Patterns
+## Tính năng chính
 
-The codebase is structured following Clean Architecture principles, ensuring decoupling between domain logic, data persistence, and presentation layers:
+### Điều hướng ngang 3D
+Cảnh WebGL tự viết bằng Three.js (`ThreeTransitionCanvas.tsx`) nằm sau sân khấu CSS 3D. Người dùng chuyển giữa năm mục `Home`, `About`, `Skills`, `Projects`, `Contact` bằng cuộn chuột, phím mũi tên, vuốt cảm ứng hoặc thanh điều khiển ở dưới.
 
-- **Core Layer**: Encapsulates business models, static data repositories, and core services. Manages state independently of UI frameworks.
-- **Shared Layer**: Houses cross-cutting utilities, cryptographic helpers, and shared custom React hooks.
-- **Components Layer**: Modular UI hierarchy composed of atomic elements, structural layouts, and composite widgets.
-- **Application Layer**: Next.js App Router handling routing, server-rendered layouts, dynamic routes, and server-side Route Handlers.
+### Màn hình mở đầu, con trỏ tùy biến và hero động
+- **Intro quỹ đạo bokeh (`IntroPreloader.tsx`)**: lớp phủ mở đầu có vòng quỹ đạo SVG quanh chữ `K`, có thể bỏ qua bằng cách nhấn hoặc phím `Esc`.
+- **Con trỏ biến hình (`CustomCursor.tsx`)**: chỉ hiện trên máy tính, dùng Framer Motion với `mix-blend-mode: difference`, vẫn giữ con trỏ gốc của hệ điều hành.
+- **Hero động (`HomePage.tsx`)**: dòng chữ `Software Developer` gõ liên tục cùng các số liệu thống kê chạy số.
+
+### Bố cục từng mục
+- **Home**: hero, số liệu thống kê và bộ đếm lượt truy cập.
+- **About**: hồ sơ dạng bento, dòng thời gian `Work` / `Edu`, xem ảnh chứng chỉ phóng to.
+- **Skills**: terminal mô phỏng và bảng biểu tượng công nghệ lấy từ Devicon.
+- **Projects**: 11 dự án (Unity 2D/3D, Web Full-Stack, Mobile, AI), phân trang 3 dự án mỗi slide.
+- **Contact**: biểu mẫu liên hệ, nút `CV` mở tệp PDF ở thẻ mới và trợ lý AI hỏi đáp.
+- **Chế độ Zen**: nút ẩn hoặc hiện toàn bộ lớp giao diện và điều hướng.
+- **Trang lỗi**: giao diện thống nhất cho `/403`, `/404` và `/500`.
+
+### Trợ lý AI
+Khung chat dùng Google Gemini qua Route Handler phía máy chủ, có cơ chế chuyển sang mô hình dự phòng khi lỗi. Trợ lý được cung cấp dữ liệu hồ sơ và dự án để trả lời về kỹ năng, kinh nghiệm và các dự án.
+
+### Đếm lượt truy cập
+Bộ đếm lượt truy cập duy nhất dựa trên IP đã băm, chống đếm lặp trong 24 giờ. Khi có Upstash Redis thì lưu trên đám mây, nếu không sẽ lưu tệp JSON cục bộ.
+
+### Đồ họa và chuyển động
+- Chế độ sáng và tối, trạng thái giữ lại giữa các lần truy cập.
+- Shader bokeh Gaussian mềm bằng Three.js (`580` hạt, 3 lớp độ sâu), tôn trọng `prefers-reduced-motion`.
+- Chuyển động bằng Framer Motion, phông chữ Montserrat qua `next/font`.
 
 ---
 
-## Technical Specifications
+## Kiến trúc
 
-| Category | Specifications |
+Mã nguồn theo Clean Architecture, tách biệt logic nghiệp vụ, dữ liệu và giao diện:
+
+| Thư mục | Vai trò |
 |---|---|
-| **Core Framework** | Next.js (App Router, Server & Client Components) |
-| **Language** | TypeScript (Strict Mode) |
-| **User Interface** | React, Tailwind CSS, Radix UI Primitives, Lucide Icons |
-| **Animation & Graphics** | Three.js (WebGL), Framer Motion, Full HD Video & Animated WebP |
-| **AI Integration** | Google Gemini API (Server Route Handler) |
-| **Data & Caching** | Upstash Redis (REST API), Structured JSON |
-| **Documentation & CV Sync** | Synchronized 2-page A4 CV (`Vo_Anh_Khai_CV.docx` & `public/Vo_Anh_Khai_CV.pdf`) |
+| `src/core/` | Mô hình nghiệp vụ, dữ liệu tĩnh (`portfolioData.json`), dịch vụ |
+| `src/shared/` | Hook dùng chung, tiện ích, thư viện (`analytics.ts`, `devicon.ts`) |
+| `src/components/` | Thành phần giao diện: `ui`, `layout`, `common` |
+| `src/sections/` | Các mục chính: Home, About, Skills, Projects, Contact |
+| `src/app/` | Next.js App Router: layout, trang, Route Handlers (`/api/chat`, `/api/analytics/views`) |
+| `src/middleware.ts` | Gán cookie định danh khách truy cập cho các trang công khai |
+| `.agents/skills/` | Bộ skill cho AI agent (impeccable, mattpocock/skills) |
+| `.claude/` | Tài liệu kiến trúc và bộ nhớ dự án cho AI |
 
 ---
 
-## Author
+## Công nghệ
 
-**Vo Anh Khai (Kaito)**
-- Specialization: Software & Game Developer
-- GitHub: [https://github.com/KaitoDeus](https://github.com/KaitoDeus)
+| Hạng mục | Công nghệ |
+|---|---|
+| Framework | Next.js 15 (App Router, Turbopack), React 19 |
+| Ngôn ngữ | TypeScript (strict) |
+| Giao diện | Tailwind CSS 4, Radix UI, Lucide Icons, React Icons |
+| Đồ họa và chuyển động | Three.js, Framer Motion |
+| AI | Google Gemini API |
+| Dữ liệu | Upstash Redis (REST), JSON |
+| CI/CD | GitHub Actions, Dependabot, Claude Code Action |
 
 ---
 
-## License
+## Bắt đầu nhanh
 
-This project is licensed under the MIT License.
+Yêu cầu: Node.js 20 trở lên và npm.
 
-```text
-MIT License
-
-Copyright (c) 2026 Vo Anh Khai
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+```bash
+git clone https://github.com/KaitoDeus/Portfolio.git
+cd Portfolio
+npm ci
+npm run dev
 ```
+
+Mở `http://localhost:3000`.
+
+### Biến môi trường
+
+Tạo tệp `.env` ở thư mục gốc (không commit tệp này):
+
+| Biến | Mục đích | Bắt buộc |
+|---|---|---|
+| `GEMINI_API_KEY` | Khóa Google Gemini cho trợ lý AI | Có, nếu dùng chat |
+| `UPSTASH_REDIS_REST_URL` | Địa chỉ Upstash Redis | Không, mặc định lưu JSON cục bộ |
+| `UPSTASH_REDIS_REST_TOKEN` | Mã truy cập Upstash Redis | Không, đi kèm biến trên |
+| `NEXT_PUBLIC_SITE_URL` | Địa chỉ gốc của trang, dùng cho sitemap và robots | Không |
+
+### Lệnh thường dùng
+
+| Lệnh | Tác dụng |
+|---|---|
+| `npm run dev` | Chạy máy chủ phát triển (Turbopack) |
+| `npm run dev:webpack` | Chạy máy chủ phát triển bằng webpack |
+| `npm run lint` | Kiểm tra ESLint |
+| `npx tsc --noEmit` | Kiểm tra kiểu TypeScript |
+| `npm run build` | Build bản production |
+| `npm run start` | Chạy bản production sau khi build |
+
+---
+
+## Tự động hóa
+
+| Thành phần | Mô tả |
+|---|---|
+| `ci.yml` | Chạy lint và build cho mỗi lần đẩy và mỗi Pull Request |
+| `dependabot.yml` | `dependabot[bot]` mở Pull Request cập nhật thư viện hằng tuần |
+| `claude.yml` | Nhắc `@claude` trong issue hoặc Pull Request để Claude phân tích và đề xuất bản sửa |
+| `auto-pr.yml` | Tự mở Pull Request khi đẩy nhánh mới lên |
+| `auto-issue.yml` | Tự mở issue khi CI thất bại trên `main` và đóng lại khi CI xanh |
+
+Cần thêm secret `ANTHROPIC_API_KEY` cho `claude.yml`, và bật "Allow GitHub Actions to create and approve pull requests" để `auto-pr.yml` hoạt động. Xem chi tiết trong [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## Đóng góp
+
+Hướng dẫn đóng góp nằm trong [CONTRIBUTING.md](CONTRIBUTING.md). Lịch sử thay đổi nằm trong [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+## Tác giả
+
+**Võ Anh Khải (Kaitodeus)**
+- Chuyên môn: Software & Game Developer
+- GitHub: [github.com/KaitoDeus](https://github.com/KaitoDeus)
+
+---
+
+## Bản quyền & Giấy phép
+
+**Copyright © 2026 Võ Anh Khải (Kaitodeus). All Rights Reserved.**
+
+Đây là **phần mềm độc quyền** thuộc bản quyền của **Kaitodeus**. Mã nguồn dự án này được công khai **chỉ dùng để tham khảo**; nghiêm cấm mọi hành vi chỉnh sửa, sao chép, phân phối lại, tạo sản phẩm phái sinh hoặc sử dụng vào mục đích thương mại khi chưa có sự đồng ý bằng văn bản của tác giả.
+
+Xem chi tiết điều khoản tại tệp [LICENSE](LICENSE).

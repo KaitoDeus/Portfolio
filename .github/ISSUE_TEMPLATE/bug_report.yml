@@ -1,0 +1,47 @@
+name: Báo lỗi
+description: Báo cáo một lỗi trên trang portfolio
+title: '[Lỗi] '
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả lỗi
+      description: Điều gì đang xảy ra và bạn mong đợi điều gì?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      placeholder: |
+        1. Mở trang ...
+        2. Nhấn vào ...
+        3. Thấy lỗi ...
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Trang bị ảnh hưởng
+      options:
+        - Home
+        - About
+        - Skills
+        - Projects
+        - Contact
+        - Trang lỗi (403 / 404 / 500)
+        - Khác
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Môi trường
+      description: Trình duyệt, hệ điều hành, thiết bị
+      placeholder: Chrome 140, Windows 11, màn hình 1920x1080
+  - type: textarea
+    id: logs
+    attributes:
+      label: Ảnh chụp hoặc log
+      description: Dán ảnh chụp màn hình hoặc thông báo lỗi trong console nếu có.

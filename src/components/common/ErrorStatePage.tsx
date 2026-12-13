@@ -11,7 +11,6 @@ import {
   Compass,
   ServerCrash,
   FolderKanban,
-  KeyRound,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -87,12 +86,6 @@ export default function ErrorStatePage({
 
   return (
     <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center px-4 py-8 relative">
-      {/* Subtle Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[540px] h-[380px] sm:h-[540px] ${preset.accentGlow} rounded-full blur-3xl pointer-events-none -z-10`}
-      />
-
       <Card className="w-full max-w-lg border-border/70 bg-card/75 backdrop-blur-2xl shadow-2xl rounded-3xl overflow-hidden py-0 gap-0">
         <CardContent className="p-6 sm:p-10 text-center space-y-6">
           {/* Status Icon & Pill Badge */}
@@ -160,15 +153,6 @@ export default function ErrorStatePage({
                 <Link href="/projects" className="flex items-center gap-1.5">
                   <FolderKanban className="w-4 h-4" />
                   <span>Projects</span>
-                </Link>
-              </Button>
-            )}
-
-            {code === '403' && (
-              <Button asChild variant="outline" className="rounded-full font-semibold px-5 h-10">
-                <Link href="/admin/login" className="flex items-center gap-1.5">
-                  <KeyRound className="w-4 h-4" />
-                  <span>Admin Sign In</span>
                 </Link>
               </Button>
             )}

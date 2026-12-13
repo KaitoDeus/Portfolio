@@ -1,0 +1,43 @@
+name: Auto Pull Request
+
+# Tự động mở Pull Request vào main khi có nhánh mới được đẩy lên.
+# Cần bật: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  push:
+    branches-ignore:
+      - main
+      - master
+      - 'dependabot/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-pr:
+    name: Mở Pull Request
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Tạo Pull Request nếu chưa có
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          existing=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq 'length')
+          if [ "$existing" != "0" ]; then
+            echo "Đã có Pull Request cho nhánh $BRANCH, bỏ qua."
+            exit 0
+          fi
+
+          title=$(git log -1 --pretty=%s)
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "$title" \
+            --body-file .github/pull_request_template.md

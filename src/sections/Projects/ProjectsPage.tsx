@@ -258,7 +258,7 @@ export default function ProjectsPage() {
               return (
                 <Card
                   key={project.id}
-                  className="p-0 gap-0 overflow-hidden border-border/60 bg-card/70 backdrop-blur-xl text-card-foreground transition-all duration-300 hover:border-foreground/50 hover:shadow-2xl flex flex-col group h-[440px] lg:h-[485px] rounded-2xl"
+                  className="p-0 gap-0 overflow-hidden border-border/60 bg-card/75 backdrop-blur-md text-card-foreground transition-all duration-300 hover:border-foreground/50 hover:shadow-md flex flex-col group h-[440px] lg:h-[485px] rounded-2xl"
                 >
                   {/* Thumbnail */}
                   <div
@@ -273,8 +273,8 @@ export default function ProjectsPage() {
                       decoding="async"
                       className={
                         isHabitFlow
-                          ? 'h-full w-auto max-w-full object-contain mx-auto drop-shadow-md rounded-lg group-hover:scale-105 transition-transform duration-500'
-                          : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
+                          ? 'h-full w-auto max-w-full object-contain mx-auto drop-shadow-md rounded-lg'
+                          : 'w-full h-full object-cover'
                       }
                     />
                   </div>
@@ -283,11 +283,11 @@ export default function ProjectsPage() {
                   <CardContent className="p-5 flex flex-col grow justify-between space-y-3">
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-1.5">
-                        <h3 className="text-lg font-bold text-foreground group-hover:underline line-clamp-1">
+                        <h2 className="text-lg font-bold text-foreground group-hover:underline line-clamp-1">
                           {project.title}
-                        </h3>
+                        </h2>
                         {project.startDate && (
-                          <span className="text-[11px] text-muted-foreground whitespace-nowrap shrink-0 pt-0.5">
+                          <span className="text-xs text-muted-foreground whitespace-nowrap shrink-0 pt-0.5">
                             {new Date(project.startDate).toLocaleDateString('en-US', {
                               month: 'short',
                               year: 'numeric',
@@ -302,7 +302,7 @@ export default function ProjectsPage() {
                         {project.technologies?.map((tech) => (
                           <span
                             key={tech}
-                            className="text-[11px] px-2.5 py-0.5 rounded-full bg-secondary/80 text-foreground font-medium border border-border/40"
+                            className="text-xs px-2.5 py-0.5 rounded-full bg-secondary/80 text-foreground font-medium"
                           >
                             {tech}
                           </span>

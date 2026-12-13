@@ -1,0 +1,52 @@
+name: Auto Issue
+
+# Tự động mở issue khi workflow CI thất bại trên main, và đóng lại khi CI chạy xanh trở lại.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main, master]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  ci-issue:
+    name: Theo dõi trạng thái CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Đảm bảo nhãn tồn tại
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh label create ci-failure --color D73A4A --description "CI thất bại trên main" || true
+
+      - name: Mở hoặc cập nhật issue khi CI thất bại
+        if: github.event.workflow_run.conclusion == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          short_sha="${SHA:0:7}"
+          body=$(printf 'CI thất bại trên `main` tại commit `%s`.\n\nLog chạy: %s\n\nCác bước kiểm tra: `npm run lint` và `npm run build`.\n\n@claude hãy đọc log CI, tìm nguyên nhân và đề xuất bản sửa.' "$short_sha" "$RUN_URL")
+          open_number=$(gh issue list --label ci-failure --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open_number" ]; then
+            gh issue comment "$open_number" --body "$body"
+          else
+            gh issue create --title "CI thất bại trên main ($short_sha)" --label ci-failure --body "$body"
+          fi
+
+      - name: Đóng issue khi CI xanh trở lại
+        if: github.event.workflow_run.conclusion == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          for number in $(gh issue list --label ci-failure --state open --json number --jq '.[].number'); do
+            gh issue close "$number" --comment "CI đã chạy thành công trở lại: $RUN_URL"
+          done

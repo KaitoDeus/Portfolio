@@ -48,7 +48,7 @@ The project strictly follows the **Single Source of Truth** and **Clean Architec
 - High-resolution clickable portrait opening an animated zoom lightbox modal (`CertModal`).
 - Info cards: Personal Details, Career Goals (Short-term & Long-term, concise prose), and Hobbies with dynamic Lucide icons.
 - **Certificates Viewer (`CertModal`)**: Clickable certificate thumbnails launching an animated Framer Motion zoom modal.
-- **Timeline Cards (`TimelineCard`)**: Tabbed `Work` / `Edu` switcher displaying `FPT Software` (`AI for Coding` — Project `AIPSO`), `Jollibee`, `HEART of CLASSY`, `TELI Viettel`, and `UTH` / `Ho Chi Minh Vocational College` education entries with markdown link parsing.
+- **Timeline Cards (`TimelineCard`)**: Tabbed `Work` / `Edu` switcher displaying `FPT Software` (`AI for Coding` — Project `AIPSO`), `HEART of CLASSY`, `TELI Viettel`, and `UTH` / `Ho Chi Minh Vocational College` education entries with markdown link parsing.
 
 ### 2.4 Skills Section (`src/sections/Skills/SkillsPage.tsx`)
 - **Terminal Simulator**: Simulated terminal typing `$ status --profile kaito` alongside category filter pills (`All Stack`, `Core / 3D`, `Frontend`, `Backend`, `Database`, `DevOps`, `Tools`) and search.
