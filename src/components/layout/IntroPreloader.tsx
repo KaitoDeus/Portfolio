@@ -1,22 +1,27 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
-const MIN_DISPLAY_MS = 1550;
-const MAX_WAIT_MS = 2800;
+const MIN_DISPLAY_MS = 1650;
+const MAX_WAIT_MS = 2700;
+const RING_RADIUS = 64;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const emptySubscribe = () => () => {};
 
 interface IntroPreloaderProps {
   onComplete?: () => void;
 }
 
 /**
- * Full-screen editorial & orbital bokeh preloader shown on initial site entry.
- * Synchronizes smooth eased progress with document/font readiness and exits with
- * a crisp vertical curtain reveal into the 3D portfolio stage.
+ * Full-screen preloader featuring an animated handwritten "Kaito" SVG signature,
+ * central equalizer core with organic ripple waves, outer rotating progress ring,
+ * and live percentage status transitioning to "Ready to Hire".
  */
 export default function IntroPreloader({ onComplete }: IntroPreloaderProps) {
   const prefersReducedMotion = useReducedMotion();
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const reduceMotion = mounted && Boolean(prefersReducedMotion);
   const [isVisible, setIsVisible] = useState(true);
   const [progress, setProgress] = useState(0);
   const [phaseLabel, setPhaseLabel] = useState<'initializing' | 'loading' | 'ready'>('initializing');
@@ -32,8 +37,8 @@ export default function IntroPreloader({ onComplete }: IntroPreloaderProps) {
       setIsVisible(false);
       window.dispatchEvent(new Event('kaito:intro-done'));
       onComplete?.();
-    }, prefersReducedMotion ? 120 : 260);
-  }, [onComplete, prefersReducedMotion]);
+    }, reduceMotion ? 120 : 280);
+  }, [onComplete, reduceMotion]);
 
   useEffect(() => {
     return () => {
@@ -54,7 +59,7 @@ export default function IntroPreloader({ onComplete }: IntroPreloaderProps) {
   }, [dismiss]);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (reduceMotion) {
       const quickTimer = setTimeout(dismiss, 320);
       return () => clearTimeout(quickTimer);
     }
@@ -84,8 +89,7 @@ export default function IntroPreloader({ onComplete }: IntroPreloaderProps) {
       const elapsed = now - startTime;
       const timeFraction = Math.min(elapsed / MIN_DISPLAY_MS, 1);
 
-      // Ease-out curve up to 92% while waiting, then complete cleanly once ready
-      const eased = 1 - Math.pow(1 - timeFraction, 3.2);
+      const eased = 1 - Math.pow(1 - timeFraction, 3.0);
       const canFinish = (assetsReady && elapsed >= MIN_DISPLAY_MS) || elapsed >= MAX_WAIT_MS;
 
       if (canFinish) {
@@ -112,14 +116,10 @@ export default function IntroPreloader({ onComplete }: IntroPreloaderProps) {
       cancelAnimationFrame(rafId);
       window.removeEventListener('load', markAssetsReady);
     };
-  }, [dismiss, prefersReducedMotion]);
+  }, [dismiss, reduceMotion]);
 
-  const statusText =
-    phaseLabel === 'initializing'
-      ? 'INITIALIZING 3D SPACE'
-      : phaseLabel === 'loading'
-        ? 'CALIBRATING STAGE'
-        : 'READY';
+  // Keep a visible sweeping arc even at 0%, growing smoothly up to 100%
+  const arcPercent = Math.max(18, progress);
 
   return (
     <AnimatePresence>
@@ -131,184 +131,149 @@ export default function IntroPreloader({ onComplete }: IntroPreloaderProps) {
           aria-label="Loading Kaito portfolio"
           data-cursor-text="Enter"
           onClick={dismiss}
-          initial={{ y: '0%', opacity: 1 }}
+          initial={{ opacity: 1 }}
           exit={
-            prefersReducedMotion
-              ? { opacity: 0, transition: { duration: 0.25, ease: 'easeOut' } }
+            reduceMotion
+              ? { opacity: 0, transition: { duration: 0.22, ease: 'easeOut' } }
               : {
                   y: '-100%',
                   transition: {
-                    duration: 0.78,
+                    duration: 0.72,
                     ease: [0.76, 0, 0.24, 1],
                   },
                 }
           }
-          className="fixed inset-0 z-[99990] flex flex-col items-center justify-center overflow-hidden bg-background text-foreground select-none cursor-pointer"
+          className="fixed inset-0 z-[99990] flex flex-col items-center justify-center overflow-hidden bg-background text-foreground select-none cursor-pointer px-6"
         >
-          {/* Ambient Soft Bokeh Glows matching 3D stage palette */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: [0.95, 1.08, 0.98], opacity: [0.28, 0.45, 0.32] }}
-              transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] sm:w-[42rem] sm:h-[42rem] rounded-full bg-sky-400/15 dark:bg-sky-400/12 blur-[90px]"
-            />
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ x: [-20, 24, -20], y: [18, -18, 18], opacity: [0.16, 0.3, 0.16] }}
-              transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute left-1/3 top-1/3 w-64 h-64 rounded-full bg-indigo-500/15 dark:bg-indigo-400/15 blur-[80px]"
-            />
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ x: [20, -24, 20], y: [-14, 16, -14], opacity: [0.14, 0.26, 0.14] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute right-1/3 bottom-1/3 w-56 h-56 rounded-full bg-amber-400/12 dark:bg-sky-300/10 blur-[72px]"
-            />
-          </div>
-
-          {/* Centerpiece: Orbital Emblem + Editorial Wordmark */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, y: -24, scale: 0.96, transition: { duration: 0.35, ease: 'easeIn' } }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex flex-col items-center px-6"
+            exit={{ opacity: 0, y: -16, transition: { duration: 0.3, ease: 'easeIn' } }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="relative flex flex-col items-center text-center"
           >
-            {/* Orbital SVG Monogram */}
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 mb-7 flex items-center justify-center">
-              {/* Outer slow-rotating dashed orbit */}
+            {/* Animated Handwritten "Kaito" Signature */}
+            <svg
+              viewBox="0 0 210 72"
+              aria-hidden="true"
+              className="w-40 sm:w-48 h-auto text-foreground mb-3"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              {/* K stem */}
+              <motion.path
+                d="M 32 14 L 22 54"
+                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.28, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* K arms */}
+              <motion.path
+                d="M 52 17 C 40 27, 30 33, 25 36 C 34 40, 42 47, 51 54"
+                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.36, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* a -> i -> t stems */}
+              <motion.path
+                d="M 78 36 C 74 29, 61 32, 59 42 C 57 51, 68 54, 75 47 C 78 44, 79 37, 79 34 L 78 49 C 78 53, 84 52, 91 44 C 95 39, 98 35, 99 33 L 97 49 C 97 53, 103 52, 110 43 C 117 34, 122 22, 124 14 L 120 48 C 120 53, 126 52, 134 43"
+                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.62, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* o + cursive tail */}
+              <motion.path
+                d="M 152 36 C 148 29, 136 33, 135 43 C 134 51, 145 54, 152 46 C 156 41, 155 35, 150 34 C 155 41, 169 42, 188 38"
+                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.42, delay: 0.88, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* t crossbar */}
+              <motion.path
+                d="M 112 28 C 121 27, 129 26, 137 26"
+                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.22, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* i dot */}
+              <motion.circle
+                cx="101"
+                cy="23"
+                r="2.2"
+                fill="currentColor"
+                stroke="none"
+                initial={reduceMotion ? false : { scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.18, delay: 1.18, ease: 'easeOut' }}
+              />
+            </svg>
+
+            {/* Central Ripple + Progress Ring + Equalizer Core */}
+            <div className="relative w-40 h-40 sm:w-44 sm:h-44 mb-6 flex items-center justify-center">
+              {!reduceMotion && (
+                <>
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute w-24 h-24 sm:w-28 sm:h-28 rounded-[44%_56%_48%_52%/50%_42%_58%_50%] border border-sky-500/35 dark:border-sky-400/30 pointer-events-none"
+                    initial={{ scale: 0.78, opacity: 0.7, rotate: 0 }}
+                    animate={{ scale: 1.58, opacity: 0, rotate: 45 }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
+                  />
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute w-24 h-24 sm:w-28 sm:h-28 rounded-[52%_48%_42%_58%/46%_54%_46%_54%] border border-sky-500/25 dark:border-sky-400/20 pointer-events-none"
+                    initial={{ scale: 0.78, opacity: 0.65, rotate: 15 }}
+                    animate={{ scale: 1.58, opacity: 0, rotate: -30 }}
+                    transition={{ duration: 2.2, delay: 1.1, repeat: Infinity, ease: 'easeOut' }}
+                  />
+                </>
+              )}
+
+              {/* Outer Circular Track & Rotating Progress Arc */}
               <motion.svg
-                viewBox="0 0 120 120"
-                className="absolute inset-0 w-full h-full text-foreground/20"
-                animate={prefersReducedMotion ? undefined : { rotate: 360 }}
-                transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
+                viewBox="0 0 148 148"
+                className="absolute inset-0 w-full h-full -rotate-90"
+                animate={reduceMotion ? undefined : { rotate: 360 }}
+                transition={{ duration: 3.2, repeat: Infinity, ease: 'linear' }}
               >
                 <circle
-                  cx="60"
-                  cy="60"
-                  r="54"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="0.9"
-                  strokeDasharray="3 6"
-                />
-              </motion.svg>
-
-              {/* Progress Arc Ring */}
-              <svg viewBox="0 0 120 120" className="absolute inset-0 w-full h-full -rotate-90">
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="44"
+                  cx="74"
+                  cy="74"
+                  r={RING_RADIUS}
                   fill="none"
                   stroke="currentColor"
                   strokeOpacity="0.12"
-                  strokeWidth="1.5"
+                  strokeWidth="4.5"
                 />
-                <motion.circle
-                  cx="60"
-                  cy="60"
-                  r="44"
+                <circle
+                  cx="74"
+                  cy="74"
+                  r={RING_RADIUS}
                   fill="none"
-                  stroke="url(#preloader-ring-grad)"
-                  strokeWidth="2"
+                  className="stroke-sky-500 dark:stroke-sky-400 transition-[stroke-dashoffset] duration-100 ease-out"
+                  strokeWidth="4.5"
                   strokeLinecap="round"
-                  strokeDasharray={2 * Math.PI * 44}
-                  strokeDashoffset={2 * Math.PI * 44 * (1 - progress / 100)}
-                  transition={{ ease: 'linear', duration: 0.08 }}
-                />
-                <defs>
-                  <linearGradient id="preloader-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#38bdf8" />
-                    <stop offset="55%" stopColor="#818cf8" />
-                    <stop offset="100%" stopColor="hsl(var(--foreground))" />
-                  </linearGradient>
-                </defs>
-              </svg>
-
-              {/* Orbiting Luminous Dot */}
-              <motion.div
-                className="absolute inset-0 motion-reduce:hidden"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: 'linear' }}
-              >
-                <span className="block w-2 h-2 rounded-full bg-sky-500 dark:bg-sky-300 mx-auto mt-[5px]" />
-              </motion.div>
-
-              {/* Center Minimal K Monogram */}
-              <motion.svg
-                viewBox="0 0 40 40"
-                className="w-9 h-9 text-foreground"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <motion.path
-                  d="M13 9V31"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                />
-                <motion.path
-                  d="M27 10L15 20L27 30"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  strokeDasharray={RING_CIRCUMFERENCE}
+                  strokeDashoffset={RING_CIRCUMFERENCE * (1 - arcPercent / 100)}
                 />
               </motion.svg>
-            </div>
 
-            {/* Masked Brand Title Reveal */}
-            <div className="overflow-hidden mb-1.5">
-              <motion.h1
-                initial={{ y: '110%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="text-2xl sm:text-3xl font-extrabold tracking-[0.32em] pl-[0.32em] text-foreground"
-              >
-                KAITO
-              </motion.h1>
-            </div>
-
-            <div className="overflow-hidden mb-8">
-              <motion.p
-                initial={{ y: '110%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 0.68 }}
-                transition={{ duration: 0.6, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="text-[11px] sm:text-xs font-medium tracking-[0.26em] pl-[0.26em] text-muted-foreground uppercase"
-              >
-                Software &amp; Game Developer
-              </motion.p>
-            </div>
-
-            {/* Hairline Progress Bar + Live Numeric Counter */}
-            <div className="w-56 sm:w-64 flex flex-col gap-2.5">
-              <div className="relative h-[2px] w-full rounded-full bg-foreground/10 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-foreground transition-[width] duration-75 ease-out"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-
-              <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] text-muted-foreground tabular-nums">
-                <span className="transition-opacity duration-200">{statusText}</span>
-                <span className="text-foreground font-bold">{String(progress).padStart(2, '0')}%</span>
+              {/* Solid Circular Core with Realtime Percentage */}
+              <div className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-foreground text-background flex items-center justify-center shadow-sm">
+                <span className="text-lg sm:text-xl font-bold tracking-tight tabular-nums">
+                  {progress}%
+                </span>
               </div>
             </div>
+
+            {/* Status Headline */}
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+              {phaseLabel === 'ready' ? 'Ready to Hire' : 'Preparing portfolio'}
+            </h1>
           </motion.div>
-
-          {/* Subtle bottom skip cue */}
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.45 }}
-            transition={{ delay: 0.75, duration: 0.4 }}
-            className="absolute bottom-7 text-[10px] tracking-[0.2em] uppercase text-muted-foreground"
-          >
-            Click anywhere to enter
-          </motion.span>
         </motion.div>
       )}
     </AnimatePresence>

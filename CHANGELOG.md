@@ -11,6 +11,7 @@ Mọi thay đổi đáng chú ý của dự án được ghi nhận tại đây 
 - Thêm liên kết **TikTok** (`https://www.tiktok.com/@kaitodeus`) vào khu vực mạng xã hội (`ContactPage`, `Footer`), ngữ cảnh trợ lý AI và phần đầu CV 1 trang.
 
 ### Thay đổi
+- Thiết kế lại màn hình mở đầu [IntroPreloader.tsx](src/components/layout/IntroPreloader.tsx): bổ sung chữ ký SVG **`Kaito`** vẽ theo từng nét bút, vòng tròn lõi hiển thị phần trăm loading realtime (`0%` → `100%`), sóng lan tỏa hữu cơ, vòng cung tiến độ xoay ngoài và trạng thái **`Ready to Hire`** (khắc phục lỗi Hydration Mismatch SSR/Client cho `useReducedMotion` bằng `useSyncExternalStore`).
 - Cập nhật đường dẫn repo dự án **AIPSO** (FPT Software) sang [`Congtai308/AI-Driven_Project-Scaffolding_HKDN`](https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN) trên Website, trợ lý AI, tài liệu `.claude/` và CV 1 trang (`public/Vo_Anh_Khai_CV.pdf`).
 
 ---

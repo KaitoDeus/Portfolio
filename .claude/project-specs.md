@@ -36,7 +36,7 @@ The project strictly follows the **Single Source of Truth** and **Clean Architec
 ### 2.1 Navigation, Spatial Stage & Overlays
 - **Floating Header & Navigation (`src/components/layout/Header.tsx`, `Horizontal3DStage.tsx`)**: Top-right Zen Mode (`Eye`/`EyeOff`) and Theme Switcher buttons, desktop bottom progress rail (`Home`, `About`, `Skills`, `Projects`, `Contact`), and mobile bottom navigation dock. Supports mouse wheel scrolling, keyboard arrows, and touch swipes via `Portfolio3DContext`.
 - **Theme Synchronization**: Persisted in `localStorage` (`'light' | 'dark'`) synced with `.dark` CSS class on `document.documentElement` via `useSyncExternalStore`.
-- **Orbital Intro Preloader (`src/components/layout/IntroPreloader.tsx`)**: Full-screen loading veil synchronized with `document.fonts.ready` & `document.readyState`, dismissing into Hero while firing `kaito:intro-done`.
+- **Signature & Ripple Intro Preloader (`src/components/layout/IntroPreloader.tsx`)**: Full-screen loading veil with animated handwritten `Kaito` SVG signature, central realtime `%` core, organic breathing ripple waves, outer rotating progress ring, and `Preparing portfolio` → `Ready to Hire` status (using `useSyncExternalStore` to guard `useReducedMotion` against SSR hydration mismatches), firing `kaito:intro-done` on exit.
 - **Morphing Custom Cursor (`src/components/common/CustomCursor.tsx`)**: `mix-blend-mode: difference` spring-tracked circle (`16px` -> `32px` -> `[data-cursor-text]` pill) leaving the native OS pointer visible.
 
 ### 2.2 Hero Section (`src/sections/Home/HomePage.tsx`)
