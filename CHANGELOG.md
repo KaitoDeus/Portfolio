@@ -4,6 +4,17 @@ Mọi thay đổi đáng chú ý của dự án được ghi nhận tại đây 
 
 ---
 
+## [Chưa phát hành] — 2026-12-20
+
+### Thêm mới
+- Bổ sung dự án **`BikeMatch - Traffic Puzzle`** (`TypeScript`, `Canvas 2D`, `Three.js`, `Supabase`, `BFS Solver`) kèm ảnh thumbnail gameplay trực tiếp, liên kết bản chơi thử Vercel và mã nguồn GitHub (`KaitoDeus/BikeMatch-TrafficPuzzle`).
+- Thêm liên kết **TikTok** (`https://www.tiktok.com/@kaitodeus`) vào khu vực mạng xã hội (`ContactPage`, `Footer`), ngữ cảnh trợ lý AI và phần đầu CV 1 trang.
+
+### Thay đổi
+- Cập nhật đường dẫn repo dự án **AIPSO** (FPT Software) sang [`Congtai308/AI-Driven_Project-Scaffolding_HKDN`](https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN) trên Website, trợ lý AI, tài liệu `.claude/` và CV 1 trang (`public/Vo_Anh_Khai_CV.pdf`).
+
+---
+
 ## [Chưa phát hành] — 2026-12-09
 
 ### Thêm mới

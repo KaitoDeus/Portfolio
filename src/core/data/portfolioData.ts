@@ -24,6 +24,7 @@ import {
   projectVinFast,
   projectNetTutos,
   projectJoyChick95,
+  projectBikeMatch,
 } from '@/assets/img/proj';
 
 const staticAssetMap: Record<string, ImageSource> = {
@@ -49,6 +50,7 @@ const staticAssetMap: Record<string, ImageSource> = {
   '/src/assets/img/proj/project_vinfast.webp': projectVinFast,
   '/src/assets/img/proj/project_net_tutos.webp': projectNetTutos,
   '/src/assets/img/proj/project_joychick95.webp': projectJoyChick95,
+  '/src/assets/img/proj/project_bikematch.jpg': projectBikeMatch,
 
   // Public /assets/
   '/assets/img/avt/avatar.webp': avatar,
@@ -72,6 +74,7 @@ const staticAssetMap: Record<string, ImageSource> = {
   '/assets/img/proj/project_vinfast.webp': projectVinFast,
   '/assets/img/proj/project_net_tutos.webp': projectNetTutos,
   '/assets/img/proj/project_joychick95.webp': projectJoyChick95,
+  '/assets/img/proj/project_bikematch.jpg': projectBikeMatch,
 };
 
 const resolveAsset = (pathOrUrl: ImageSource | string): ImageSource => {

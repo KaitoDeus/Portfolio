@@ -12,6 +12,7 @@ import projectHeartOfClassy from './project_heart_of_classy.webp';
 import projectVinFast from './project_vinfast.webp';
 import projectNetTutos from './project_net_tutos.webp';
 import projectJoyChick95 from './project_joychick95.webp';
+import projectBikeMatch from './project_bikematch.jpg';
 
 export {
   projectCaro,
@@ -28,4 +29,5 @@ export {
   projectVinFast,
   projectNetTutos,
   projectJoyChick95,
+  projectBikeMatch,
 };

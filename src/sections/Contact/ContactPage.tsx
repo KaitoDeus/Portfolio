@@ -22,9 +22,16 @@ import modelAvatar from '@/assets/img/avt/model.webp';
 import { getImageSrc } from '@/shared/lib/utils';
 import { ChatMessage } from './components/ChatMessage';
 
+const TikTokIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+  </svg>
+);
+
 const socialIcons: Record<string, React.ElementType> = {
   github: Github,
   linkedin: Linkedin,
+  tiktok: TikTokIcon,
   mail: Mail,
 };
 
@@ -91,7 +98,7 @@ export default function ContactPage() {
       Your goal is to provide helpful, polite, and detailed information about Khải's skills, projects, and professional background.
 
       About Khải:
-      - AI for Coding (Tech Incubator Program) at FPT Software (Remote, October 2026 - Present), co-developing AIPSO (AI-driven Project Scaffolding Orchestrator; VS Code/Antigravity multi-agent extension, GitHub: https://github.com/Congtai308/Ai-Driven-Project-Scaffolding) — owning Scaffold, Harness & Validator modules (TypeScript, React, NestJS, Prisma, PostgreSQL, Docker).
+      - AI for Coding (Tech Incubator Program) at FPT Software (Remote, October 2026 - Present), co-developing AIPSO (AI-driven Project Scaffolding Orchestrator; VS Code/Antigravity multi-agent extension, GitHub: https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN) — owning Scaffold, Harness & Validator modules (TypeScript, React, NestJS, Prisma, PostgreSQL, Docker).
       - Final-year IT Student at University of Transport Ho Chi Minh City (UTH, GPA: 3.22 - Very Good, English B2); Top Graduated in IT (Software Application) at Ho Chi Minh Vocational College.
       - Practical experience in Full-stack Web Development, Game Development (Unity 2D/3D), Native Android, and AI.
       - Top & Core Skills: WebGL, Unity, Rigid Body Dynamics, ${skills.map((s) => s.name).join(', ')}.
@@ -102,6 +109,7 @@ export default function ContactPage() {
       Contact & Links:
       - LinkedIn: ${socialLinks.find((l) => l.platform === 'linkedin')?.url || 'https://www.linkedin.com/in/kaitodeus'}
       - GitHub: ${socialLinks.find((l) => l.platform === 'github')?.url || 'https://github.com/KaitoDeus'}
+      - TikTok: ${socialLinks.find((l) => l.platform === 'tiktok')?.url || 'https://www.tiktok.com/@kaitodeus'}
       - Email: ${personalInfo.email || 'khaivo300605@gmail.com'}
       - Phone: ${personalInfo.phone || '0902316248'}
       - CV (PDF): Available on the Contact page (/Vo_Anh_Khai_CV.pdf)

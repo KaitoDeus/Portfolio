@@ -61,17 +61,11 @@ The project strictly follows the **Single Source of Truth** and **Clean Architec
 
 ### 2.6 Contact, CV Viewer & AI Chatbot (`src/sections/Contact/ContactPage.tsx`)
 - Direct contact cards (Email, Phone/Zalo with clipboard copy, Location).
-- **Online Presence & CV Button**: Horizontal action pills (`LinkedIn`, `GitHub`, `Mail`, and **`CV`** linking directly to `/Vo_Anh_Khai_CV.pdf` in a new browser tab/window with `data-cursor-text="Open PDF"`).
+- **Online Presence & CV Button**: Horizontal action pills (`LinkedIn`, `GitHub`, `TikTok`, `Mail`, and **`CV`** linking directly to `/Vo_Anh_Khai_CV.pdf` in a new browser tab/window with `data-cursor-text="Open PDF"`).
 - **AI Chat Assistant**: Powered by Google Gemini 3.8 Flash (`gemini-2.5-flash` / `gemini-flash-latest` fallback) via `/api/chat`, grounded with live data from `portfolioData.ts` (including FPT Software `AIPSO` and UTH `GPA: 3.22`).
 
 ### 2.7 Branded Error States (`ErrorStatePage.tsx`)
 - Reusable glassmorphism error pages at `/403` (`/forbidden`), `/404` (`not-found.tsx`), and `/500` (`/server-error`, `error.tsx`, `global-error.tsx`).
-
-### 2.8 Local Admin CMS Dashboard (`src/app/admin/page.tsx`)
-- **Visual Interface**: Full CRUD dashboard for Projects, Skills, Education/Career Timeline, Certificates, and Profile Info.
-- **File-based Persistence**: Calls `PUT /api/admin/portfolio` to write formatted updates directly to `src/core/data/portfolioData.json`.
-- **Git Push Assistant**: Built-in 1-click clipboard helper for `git add . && git commit -m "..." && git push`.
-- **Production Guard**: Updates are locked in production (`process.env.NODE_ENV === 'production'`).
 
 ---
 

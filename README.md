@@ -26,7 +26,7 @@ Cảnh WebGL tự viết bằng Three.js (`ThreeTransitionCanvas.tsx`) nằm sau
 - **Home**: hero, số liệu thống kê và bộ đếm lượt truy cập.
 - **About**: hồ sơ dạng bento, dòng thời gian `Work` / `Edu`, xem ảnh chứng chỉ phóng to.
 - **Skills**: terminal mô phỏng và bảng biểu tượng công nghệ lấy từ Devicon.
-- **Projects**: 11 dự án (Unity 2D/3D, Web Full-Stack, Mobile, AI), phân trang 3 dự án mỗi slide.
+- **Projects**: 12 dự án (bao gồm `BikeMatch - Traffic Puzzle`, `JoyChick 95`, `NET-Tutos`, Unity 2D/3D, Web Full-Stack, Mobile, AI), phân trang 3 dự án mỗi slide.
 - **Contact**: biểu mẫu liên hệ, nút `CV` mở tệp PDF ở thẻ mới và trợ lý AI hỏi đáp.
 - **Chế độ Zen**: nút ẩn hoặc hiện toàn bộ lớp giao diện và điều hướng.
 - **Trang lỗi**: giao diện thống nhất cho `/403`, `/404` và `/500`.
@@ -137,6 +137,7 @@ Hướng dẫn đóng góp nằm trong [CONTRIBUTING.md](CONTRIBUTING.md). Lịc
 **Võ Anh Khải (Kaitodeus)**
 - Chuyên môn: Software & Game Developer
 - GitHub: [github.com/KaitoDeus](https://github.com/KaitoDeus)
+- TikTok: [@kaitodeus](https://www.tiktok.com/@kaitodeus)
 
 ---
 

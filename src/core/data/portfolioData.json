@@ -23,6 +23,11 @@
       "label": "GitHub Profile"
     },
     {
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@kaitodeus",
+      "label": "TikTok Profile"
+    },
+    {
       "platform": "mail",
       "url": "mailto:khaivo300605@gmail.com",
       "label": "Email Me"
@@ -94,7 +99,7 @@
       "location": "Remote (Online)",
       "subtitle": "AI for Coding (Tech Incubator Program)",
       "logo": "/assets/logo/logo-FPT.svg",
-      "extra": "Project: AIPSO (AI-driven Project Scaffolding Orchestrator) — [GitHub](https://github.com/Congtai308/Ai-Driven-Project-Scaffolding)\n- Selected for FPT Software's university technology incubator program (certified via FPT Talent Assessment), practicing enterprise Agile/Scrum workflows and software engineering standards under FPT mentor guidance.\n- Co-developing AIPSO (AI-Driven Project Scaffolding from Software Requirements) — a TypeScript VS Code / Antigravity multi-agent extension monorepo automating SRS analysis, architecture design, deterministic project scaffolding, and automated builds.\n- Owned P3 Scaffold, Harness & Validator modules (TypeScript, React, NestJS, Prisma, PostgreSQL, Docker, Zod Blueprints), shipping the PoC golden package (0 Validator errors) and Claude Code harness validation.",
+      "extra": "Project: AIPSO (AI-driven Project Scaffolding Orchestrator) — [GitHub](https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN)\n- Selected for FPT Software's university technology incubator program (certified via FPT Talent Assessment), practicing enterprise Agile/Scrum workflows and software engineering standards under FPT mentor guidance.\n- Co-developing AIPSO (AI-Driven Project Scaffolding from Software Requirements) — a TypeScript VS Code / Antigravity multi-agent extension monorepo automating SRS analysis, architecture design, deterministic project scaffolding, and automated builds.\n- Owned P3 Scaffold, Harness & Validator modules (TypeScript, React, NestJS, Prisma, PostgreSQL, Docker, Zod Blueprints), shipping the PoC golden package (0 Validator errors) and Claude Code harness validation.",
       "details": []
     },
     {
@@ -277,6 +282,23 @@
     }
   ],
   "projects": [
+    {
+      "id": "bikematch-traffic-puzzle",
+      "title": "BikeMatch - Traffic Puzzle",
+      "image": "/assets/img/proj/project_bikematch.jpg",
+      "role": "Web Game & Full-Stack Developer (Three.js + Supabase)",
+      "link": "https://bikematch-trafficpuzzle.vercel.app/",
+      "githubLink": "https://github.com/KaitoDeus/BikeMatch-TrafficPuzzle",
+      "status": "completed",
+      "technologies": [
+        "TypeScript",
+        "Canvas 2D",
+        "Three.js",
+        "Supabase",
+        "BFS Solver"
+      ],
+      "startDate": "2026-12-16"
+    },
     {
       "id": "joychick-95",
       "title": "JoyChick 95",
