@@ -343,9 +343,9 @@
       "backendGithubLink": "https://github.com/KaitoDeus/VinFast-BE",
       "status": "completed",
       "technologies": [
-        "Next.js",
+        "Next.js 16",
         "TypeScript",
-        "Java 21",
+        "Java 25",
         "Spring Boot",
         "Docker"
       ],
@@ -355,16 +355,16 @@
       "id": "photo-palette",
       "title": "Photo-Palette",
       "image": "/assets/img/proj/project_photopalette.webp",
-      "role": "Online Photobooth Web Application",
+      "role": "Full-Stack Photobooth & Selfbooth Web App",
       "link": "https://photo-pallete.vercel.app/",
       "githubLink": "https://github.com/KaitoDeus/Photo-Palette",
       "status": "completed",
       "technologies": [
-        "React",
+        "React 19",
         "TypeScript",
-        "Tailwind CSS",
-        "HTML5 Canvas",
-        "Vite"
+        "Express + Prisma",
+        "Three.js",
+        "Tailwind CSS"
       ],
       "startDate": "2026-01-12"
     },
@@ -394,11 +394,11 @@
       "githubLink": "https://github.com/KaitoDeus/TELI_Viettel",
       "status": "completed",
       "technologies": [
-        "React",
+        "React 19",
         "TypeScript",
-        "Tailwind CSS",
+        "Zustand",
         "Gemini AI",
-        "Vite"
+        "Tailwind CSS"
       ],
       "startDate": "2026-03-14"
     },
