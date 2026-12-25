@@ -114,3 +114,7 @@ public/
 - Support both Light and Dark themes seamlessly.
 - Use `cn()` helper from `@/shared/lib/utils` for conditional class joining with `clsx` and `tailwind-merge`.
 - Never use inline style hacks when Tailwind utility classes or theme variables are available.
+
+### Git Workflow (Auto Commit & Push)
+- **Always commit and push after completing a task with changes**: Whenever a task modifies code, assets, or documentation and passes verification (`npm run lint`, `npx tsc --noEmit`, and `npm run build` when applicable), stage the intended files, create a concise Conventional Commit message (`feat:`, `fix:`, `style:`, `refactor:`, `docs:`, `chore:`), and push directly to `origin/main`.
+- **Exclusions**: Never stage `.env*`, `*.pem`, temporary scratch files, `src/core/data/analytics.json`, or root temporary CV copies (`Vo_Anh_Khai_CV.docx`, `Vo_Anh_Khai_CV.pdf`).

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Github,
@@ -49,6 +49,17 @@ export default function ProjectsPage() {
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
   const [currentPage, setCurrentPage] = useState(0);
   const [pageDirection, setPageDirection] = useState<1 | -1>(1);
+
+  // Preload all project thumbnails in the background so switching slides/pages shows zero blank frames
+  useEffect(() => {
+    projects.forEach((project) => {
+      const src = getImageSrc(project.image);
+      if (src) {
+        const img = new Image();
+        img.src = src;
+      }
+    });
+  }, [projects]);
 
   const filteredProjects = useMemo(() => {
     let result = [...projects];
@@ -269,8 +280,9 @@ export default function ProjectsPage() {
                     <img
                       src={projectImgSrc}
                       alt={project.title}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
+                      fetchPriority={currentPage === 0 ? 'high' : 'auto'}
                       className={
                         isHabitFlow
                           ? 'h-full w-auto max-w-full object-contain mx-auto drop-shadow-md rounded-lg'
