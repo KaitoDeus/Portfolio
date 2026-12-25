@@ -18,11 +18,10 @@ import { getImageSrc } from '@/shared/lib/utils';
 import { IProject } from '@/core/models/PortfolioModels';
 
 const FILTER_TAGS = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'unity', label: 'Unity Games' },
-  { id: 'web', label: 'Web Apps' },
+  { id: 'all', label: 'All' },
+  { id: 'web', label: 'Web' },
   { id: 'mobile', label: 'Mobile' },
-  { id: 'ai', label: 'AI & Algorithms' },
+  { id: 'game', label: 'Game' },
 ];
 
 const PAGE_SIZE = 3;
@@ -67,20 +66,27 @@ export default function ProjectsPage() {
     if (selectedFilter !== 'all') {
       result = result.filter((p) => {
         const text = (p.title + ' ' + p.role + ' ' + (p.technologies || []).join(' ')).toLowerCase();
-        if (selectedFilter === 'unity') return text.includes('unity') || text.includes('3d') || text.includes('simulator');
         if (selectedFilter === 'web') {
+          if (text.includes('desktop') || text.includes('windows forms')) return false;
           return (
             /\bweb\b/.test(text) ||
             text.includes('react') ||
             text.includes('next.js') ||
             text.includes('ecommerce') ||
             text.includes('e-commerce') ||
-            text.includes('.net') ||
             text.includes('asp.net')
           );
         }
         if (selectedFilter === 'mobile') return text.includes('android') || text.includes('kotlin') || text.includes('mobile');
-        if (selectedFilter === 'ai') return /\bai\b/.test(text) || text.includes('python') || text.includes('algorithm') || text.includes('puzzle');
+        if (selectedFilter === 'game') {
+          return (
+            text.includes('game') ||
+            text.includes('unity') ||
+            text.includes('3d') ||
+            text.includes('simulator') ||
+            text.includes('puzzle')
+          );
+        }
         return true;
       });
     }
